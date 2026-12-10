@@ -16,7 +16,7 @@ st.set_page_config(
 )
 
 # ==============================================================================
-# CUSTOM CSS — COMPACT SINGLE-VIEWPORT & COFFEE THEME
+# CUSTOM CSS — INLINE HEADER + NAVBAR & ZERO-SCROLL VIEWPORT
 # ==============================================================================
 st.markdown(
     """
@@ -34,12 +34,12 @@ st.markdown(
     --border-latte: #E5D5C3;
 }
 
-/* Sembunyikan toolbar atas & footer bawaan Streamlit agar bebas ruang kosong */
+/* Sembunyikan toolbar atas & footer bawaan Streamlit */
 header[data-testid="stHeader"] {
     background: transparent !important;
-    height: 2.2rem !important;
+    height: 1.8rem !important;
 }
-#MainMenu, footer, .stDeployButton {
+#MainMenu, footer, .stDeployButton, div[data-testid="stToolbar"] {
     display: none !important;
 }
 
@@ -53,18 +53,18 @@ header[data-testid="stHeader"] {
     color: var(--espresso);
 }
 
-/* Padatkan padding container utama agar seluruh grafik muat dalam 1 layar */
+/* Container utama presisi agar muat 1 layar tanpa scrollbar */
 .block-container {
-    padding-top: 1.1rem !important;
-    padding-bottom: 0.6rem !important;
-    padding-left: 1.8rem !important;
-    padding-right: 1.8rem !important;
+    padding-top: 0.65rem !important;
+    padding-bottom: 0.4rem !important;
+    padding-left: 1.6rem !important;
+    padding-right: 1.6rem !important;
     max-width: 100% !important;
 }
 
-/* Rapatkan jarak vertikal antar elemen Streamlit */
+/* Jarak vertikal seimbang antar elemen */
 div[data-testid="stVerticalBlock"] > div {
-    gap: 0.45rem !important;
+    gap: 0.42rem !important;
 }
 
 /* Sidebar tema Espresso Dark Brown */
@@ -89,93 +89,105 @@ section[data-testid="stSidebar"] span[data-baseweb="tag"] {
     color: #FFFFFF !important;
 }
 
-/* Header Utama */
-.brand-header {
+/* Header Brand Ringkas (Icon + Title + Subtitle sejajar dalam 1 baris) */
+.brand-inline-bar {
     display: flex;
     align-items: center;
-    gap: 14px;
-    padding: 0;
-    margin-bottom: 2px;
+    gap: 11px;
+    padding: 2px 0;
+    min-height: 40px;
 }
-.brand-logo-circle {
-    width: 52px;
-    height: 52px;
+.brand-logo-sm {
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
     background: linear-gradient(145deg, #5A361E, #382010);
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 4px 12px rgba(74, 44, 24, 0.22);
+    box-shadow: 0 3px 8px rgba(74, 44, 24, 0.2);
     flex-shrink: 0;
 }
-.brand-title {
-    font-size: 26px;
+.brand-title-sm {
+    font-size: 20px;
     font-weight: 800;
     color: var(--espresso);
-    line-height: 1.1;
-    margin: 0;
-    letter-spacing: -0.4px;
+    letter-spacing: -0.3px;
+    white-space: nowrap;
 }
-.brand-subtitle {
+.brand-divider-dot {
+    color: #B89B84;
+    font-size: 16px;
+    font-weight: 700;
+}
+.brand-subtitle-inline {
     font-size: 13px;
     font-weight: 500;
     color: var(--latte-text);
-    margin: 2px 0 0 0;
+    white-space: nowrap;
 }
 
-/* Navigator Tab Modern (Pill Capsule & Tanpa Garis Merah Bawaan) */
+/* Navigator Pill Capsule sejajar di kanan atas */
+.stTabs {
+    margin-top: -44px !important;
+}
 .stTabs [data-baseweb="tab-list"] {
-    gap: 6px;
-    background-color: #EFE2D2;
-    padding: 5px;
-    border-radius: 50px;
-    border: 1px solid var(--border-latte);
-    width: fit-content;
-    box-shadow: inset 0 1px 3px rgba(74, 44, 24, 0.08);
-    margin-bottom: 6px;
+    display: flex !important;
+    justify-content: flex-end !important;
+    margin-left: auto !important;
+    gap: 4px !important;
+    background-color: #EFE2D2 !important;
+    padding: 4px !important;
+    border-radius: 50px !important;
+    border: 1px solid var(--border-latte) !important;
+    width: fit-content !important;
+    box-shadow: inset 0 1px 2px rgba(74, 44, 24, 0.08) !important;
+    margin-bottom: 6px !important;
 }
 .stTabs [data-baseweb="tab-highlight"],
 .stTabs [data-baseweb="tab-border"] {
     display: none !important;
 }
-.stTabs [data-baseweb="tab"] {
-    height: 36px !important;
+.stTabs button[data-baseweb="tab"] {
+    height: 32px !important;
+    min-height: 32px !important;
     border-radius: 50px !important;
-    padding: 0 18px !important;
-    font-size: 13px !important;
+    padding: 0 16px !important;
+    font-size: 12.5px !important;
     font-weight: 700 !important;
     color: var(--latte-text) !important;
     background-color: transparent !important;
     border: none !important;
     transition: all 0.2s ease !important;
 }
-.stTabs [data-baseweb="tab"]:hover {
+.stTabs button[data-baseweb="tab"]:hover {
     color: var(--espresso) !important;
-    background-color: rgba(253, 249, 244, 0.5) !important;
+    background-color: rgba(253, 249, 244, 0.55) !important;
 }
-.stTabs [aria-selected="true"] {
+.stTabs button[data-baseweb="tab"][aria-selected="true"] {
     background: linear-gradient(135deg, #56341D 0%, #3E2413 100%) !important;
     color: #FDF9F4 !important;
-    box-shadow: 0 3px 10px rgba(74, 44, 24, 0.22) !important;
+    border-radius: 50px !important;
+    box-shadow: 0 2px 8px rgba(74, 44, 24, 0.22) !important;
 }
 
-/* 4 Kartu KPI Sejajar & Tinggi Seragam (Anti Wrap ke Bawah) */
+/* 4 Kartu KPI Sejajar & Ringkas */
 .kpi-card {
     background-color: var(--bg-card);
     border: 1px solid var(--border-latte);
-    border-radius: 15px;
-    padding: 12px 16px;
+    border-radius: 14px;
+    padding: 9px 14px;
     display: flex;
     align-items: center;
-    gap: 13px;
-    box-shadow: 0 3px 10px rgba(74, 44, 24, 0.04);
-    height: 76px;
+    gap: 11px;
+    box-shadow: 0 2px 8px rgba(74, 44, 24, 0.04);
+    height: 62px;
     box-sizing: border-box;
     overflow: hidden;
 }
 .kpi-icon-circle {
-    width: 44px;
-    height: 44px;
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
     background-color: var(--bg-icon);
     display: flex;
@@ -188,14 +200,14 @@ section[data-testid="stSidebar"] span[data-baseweb="tag"] {
     flex: 1;
 }
 .kpi-label {
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 600;
     color: var(--latte-text);
-    margin-bottom: 2px;
+    margin-bottom: 1px;
     white-space: nowrap;
 }
 .kpi-value {
-    font-size: clamp(16px, 1.38vw, 20px);
+    font-size: clamp(15px, 1.3vw, 18.5px);
     font-weight: 800;
     color: var(--espresso);
     line-height: 1.15;
@@ -204,29 +216,28 @@ section[data-testid="stSidebar"] span[data-baseweb="tag"] {
     text-overflow: ellipsis;
 }
 .kpi-sub {
-    font-size: 11px;
+    font-size: 10.5px;
     color: #9A7B65;
     white-space: nowrap;
-    margin-top: 1px;
 }
 
 /* Container Kartu Grafik */
 div[data-testid="stVerticalBlockBorderWrapper"] {
     background-color: var(--bg-card);
     border: 1px solid var(--border-latte) !important;
-    border-radius: 15px !important;
-    padding: 10px 14px !important;
-    box-shadow: 0 3px 10px rgba(74, 44, 24, 0.04);
+    border-radius: 14px !important;
+    padding: 8px 12px !important;
+    box-shadow: 0 2px 8px rgba(74, 44, 24, 0.04);
 }
 
 .section-card-title {
-    font-size: 14.5px;
+    font-size: 13.5px;
     font-weight: 700;
     color: var(--espresso);
     margin-bottom: 2px;
     display: flex;
     align-items: center;
-    gap: 7px;
+    gap: 6px;
 }
 
 /* Tombol Download */
@@ -236,11 +247,21 @@ div[data-testid="stVerticalBlockBorderWrapper"] {
     border-radius: 10px !important;
     border: none !important;
     font-weight: 600 !important;
-    padding: 0.45rem 1rem !important;
+    padding: 0.4rem 0.9rem !important;
 }
 .stDownloadButton > button:hover {
     background-color: var(--caramel) !important;
     color: #FFFFFF !important;
+}
+
+/* Responsif layar sempit: turunkan tab ke bawah header agar tidak bertabrakan */
+@media (max-width: 1050px) {
+    .stTabs {
+        margin-top: 4px !important;
+    }
+    .stTabs [data-baseweb="tab-list"] {
+        margin-left: 0 !important;
+    }
 }
 </style>
 """,
@@ -249,35 +270,35 @@ div[data-testid="stVerticalBlockBorderWrapper"] {
 
 
 # ==============================================================================
-# IKON SVG BERSIH UNTUK HEADER & KARTU KPI
+# IKON SVG RINGKAS UNTUK HEADER & KARTU KPI
 # ==============================================================================
 SVG_LOGO_CUP = """
-<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FDF9F4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#FDF9F4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
   <path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
   <line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/>
 </svg>
 """
 
 SVG_KPI_CUP = """
-<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4A2C18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#4A2C18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   <path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
 </svg>
 """
 
 SVG_KPI_COIN = """
-<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4A2C18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#4A2C18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   <circle cx="12" cy="12" r="9"/><path d="M14.8 9A2 2 0 0 0 13 8h-2a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4h-2a2 2 0 0 1-1.8-1"/><path d="M12 6v2m0 8v2"/>
 </svg>
 """
 
 SVG_KPI_CAL = """
-<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4A2C18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#4A2C18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
 </svg>
 """
 
 SVG_KPI_TAG = """
-<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4A2C18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#4A2C18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/>
 </svg>
 """
@@ -372,7 +393,7 @@ def train_demand_model(df: pd.DataFrame):
 st.sidebar.markdown(
     """
     <div style="text-align:center; padding: 8px 0 14px 0; border-bottom: 1px solid rgba(255,255,255,0.15); margin-bottom: 14px;">
-        <div style="font-size: 32px; margin-bottom: 2px;">☕</div>
+        <div style="font-size: 30px; margin-bottom: 2px;">☕</div>
         <div style="font-size: 16px; font-weight: 800; letter-spacing: 0.3px;">HIMAR COFFEE</div>
         <div style="font-size: 11px; opacity: 0.8;">Garut • Coffee & Community</div>
     </div>
@@ -474,16 +495,15 @@ if df_filtered.empty:
 
 
 # ==============================================================================
-# HEADER BRAND UTAMA & NAVIGATOR TAB
+# HEADER BRAND SEJAJAR & NAVIGATOR TAB DI KANAN ATAS
 # ==============================================================================
 st.markdown(
     f"""
-    <div class="brand-header">
-        <div class="brand-logo-circle">{SVG_LOGO_CUP}</div>
-        <div>
-            <h1 class="brand-title">Himar Coffee Garut</h1>
-            <p class="brand-subtitle">Dasbor Analitik & Prediksi Penjualan</p>
-        </div>
+    <div class="brand-inline-bar">
+        <div class="brand-logo-sm">{SVG_LOGO_CUP}</div>
+        <span class="brand-title-sm">Himar Coffee Garut</span>
+        <span class="brand-divider-dot">•</span>
+        <span class="brand-subtitle-inline">Dasbor Analitik & Prediksi Penjualan</span>
     </div>
     """,
     unsafe_allow_html=True,
@@ -495,7 +515,7 @@ tab_bisnis, tab_prediksi = st.tabs(
 
 
 # ==============================================================================
-# TAB 1: RINGKASAN BISNIS & ANALISIS OPERASIONAL (FIT 1 LAYAR PENUH)
+# TAB 1: RINGKASAN BISNIS & ANALISIS OPERASIONAL (1 LAYAR PENUH TANPA SCROLL)
 # ==============================================================================
 with tab_bisnis:
     total_cup = int(df_filtered["Jumlah"].sum())
@@ -565,7 +585,7 @@ with tab_bisnis:
             unsafe_allow_html=True,
         )
 
-    # KARTU GRAFIK TREN PENJUALAN HARIAN (TINGGI DIPADATKAN AGAR FIT 1 LAYAR)
+    # KARTU GRAFIK TREN PENJUALAN HARIAN
     with st.container(border=True):
         st.markdown(
             '<div class="section-card-title">📈 Tren Penjualan Harian & Momen Event Komunitas</div>',
@@ -585,8 +605,8 @@ with tab_bisnis:
             color_discrete_map={"Weekday": "#5C4033", "Weekend": "#D67D29"},
         )
         fig_trend.update_traces(
-            line=dict(width=2),
-            marker=dict(size=5, line=dict(width=1, color="#FDF9F4")),
+            line=dict(width=1.8),
+            marker=dict(size=4.5, line=dict(width=0.9, color="#FDF9F4")),
         )
         event_days = daily_agg[daily_agg["Ada_Event"] == "Ya"]
         if not event_days.empty:
@@ -596,13 +616,13 @@ with tab_bisnis:
                     y=event_days["Cup"],
                     mode="markers",
                     name="Event Komunitas",
-                    marker=dict(color="#C0392B", size=10, symbol="star"),
+                    marker=dict(color="#C0392B", size=9, symbol="star"),
                 )
             )
         fig_trend.update_layout(
             paper_bgcolor="rgba(0,0,0,0)",
             plot_bgcolor="rgba(0,0,0,0)",
-            font=dict(family="Plus Jakarta Sans", color="#4A2C18", size=11),
+            font=dict(family="Plus Jakarta Sans", color="#4A2C18", size=10.5),
             xaxis=dict(showgrid=False, linecolor="#E5D5C3", title=None),
             yaxis=dict(
                 gridcolor="rgba(229, 213, 195, 0.55)",
@@ -614,10 +634,10 @@ with tab_bisnis:
                 orientation="v",
                 x=1.01,
                 y=1,
-                font=dict(size=10.5),
+                font=dict(size=10),
             ),
-            margin=dict(l=6, r=6, t=4, b=4),
-            height=190,
+            margin=dict(l=4, r=4, t=2, b=2),
+            height=158,
         )
         st.plotly_chart(
             fig_trend, use_container_width=True, config={"displayModeBar": False}
@@ -668,22 +688,22 @@ with tab_bisnis:
             fig_prod.update_traces(
                 textposition="inside",
                 insidetextanchor="end",
-                textfont=dict(color="#FFFFFF", size=10, family="Plus Jakarta Sans"),
+                textfont=dict(color="#FFFFFF", size=9.5, family="Plus Jakarta Sans"),
                 marker_line_width=0,
             )
             fig_prod.update_layout(
                 paper_bgcolor="rgba(0,0,0,0)",
                 plot_bgcolor="rgba(0,0,0,0)",
-                font=dict(family="Plus Jakarta Sans", color="#4A2C18", size=10.5),
+                font=dict(family="Plus Jakarta Sans", color="#4A2C18", size=10),
                 xaxis=dict(
                     gridcolor="rgba(229, 213, 195, 0.55)",
                     zeroline=False,
-                    title="Jumlah Penjualan",
+                    title=None,
                 ),
                 yaxis=dict(showgrid=False, title=None),
-                legend=dict(title=None, font=dict(size=10)),
-                margin=dict(l=4, r=6, t=4, b=4),
-                height=215,
+                legend=dict(title=None, font=dict(size=9.5)),
+                margin=dict(l=2, r=4, t=2, b=2),
+                height=182,
             )
             st.plotly_chart(
                 fig_prod, use_container_width=True, config={"displayModeBar": False}
@@ -722,25 +742,25 @@ with tab_bisnis:
             )
             fig_day.update_traces(
                 textposition="outside",
-                textfont=dict(color="#4A2C18", size=10.5, family="Plus Jakarta Sans"),
+                textfont=dict(color="#4A2C18", size=10, family="Plus Jakarta Sans"),
                 marker_line_width=0,
             )
             fig_day.update_layout(
                 paper_bgcolor="rgba(0,0,0,0)",
                 plot_bgcolor="rgba(0,0,0,0)",
-                font=dict(family="Plus Jakarta Sans", color="#4A2C18", size=10.5),
-                xaxis=dict(showgrid=False, title="Hari"),
+                font=dict(family="Plus Jakarta Sans", color="#4A2C18", size=10),
+                xaxis=dict(showgrid=False, title=None),
                 yaxis=dict(
                     gridcolor="rgba(229, 213, 195, 0.55)",
                     zeroline=False,
                     title="Rata-Rata Penjualan",
-                    range=[0, hari_agg["Rata_Cup"].max() * 1.2],
+                    range=[0, hari_agg["Rata_Cup"].max() * 1.22],
                 ),
                 coloraxis_colorbar=dict(
-                    title="Cup/Hari", thickness=10, len=0.75, tickfont=dict(size=9.5)
+                    title="Cup/Hari", thickness=9, len=0.75, tickfont=dict(size=9)
                 ),
-                margin=dict(l=4, r=6, t=4, b=4),
-                height=215,
+                margin=dict(l=2, r=4, t=2, b=2),
+                height=182,
             )
             st.plotly_chart(
                 fig_day, use_container_width=True, config={"displayModeBar": False}
@@ -862,7 +882,7 @@ with tab_prediksi:
                     <div class="kpi-icon-circle">{SVG_KPI_CAL}</div>
                     <div class="kpi-text-wrap">
                         <div class="kpi-label">Rekomendasi Shift</div>
-                        <div class="kpi-value" style="font-size:16px;">{rekomendasi_staf}</div>
+                        <div class="kpi-value" style="font-size:15px;">{rekomendasi_staf}</div>
                     </div>
                 </div>
                 """,
@@ -875,7 +895,7 @@ with tab_prediksi:
                     <div class="kpi-icon-circle">{SVG_KPI_TAG}</div>
                     <div class="kpi-text-wrap">
                         <div class="kpi-label">Kebutuhan Bahan</div>
-                        <div class="kpi-value" style="font-size:16px;">{kebutuhan_kopi_kg:.2f} kg Kopi</div>
+                        <div class="kpi-value" style="font-size:15px;">{kebutuhan_kopi_kg:.2f} kg Kopi</div>
                         <div class="kpi-sub">{kebutuhan_susu_liter:.1f} L Susu • {adjusted_cup} Cup</div>
                     </div>
                 </div>
@@ -960,7 +980,7 @@ with tab_prediksi:
         df_forecast = pd.DataFrame(forecast_rows)
 
         with ctrl_col3:
-            st.markdown("<div style='height: 24px;'></div>", unsafe_allow_html=True)
+            st.markdown("<div style='height: 22px;'></div>", unsafe_allow_html=True)
             csv_export = df_forecast.to_csv(index=False).encode("utf-8")
             st.download_button(
                 label="⬇️ Unduh Jadwal (.csv)",
@@ -984,21 +1004,21 @@ with tab_prediksi:
             )
             fig_fc.update_traces(
                 textposition="outside",
-                textfont=dict(color="#4A2C18", size=10),
+                textfont=dict(color="#4A2C18", size=9.5),
                 marker_line_width=0,
             )
             fig_fc.update_layout(
                 paper_bgcolor="rgba(0,0,0,0)",
                 plot_bgcolor="rgba(0,0,0,0)",
-                font=dict(family="Plus Jakarta Sans", color="#4A2C18", size=10.5),
+                font=dict(family="Plus Jakarta Sans", color="#4A2C18", size=10),
                 xaxis=dict(showgrid=False, title=None),
                 yaxis=dict(
                     gridcolor="rgba(229, 213, 195, 0.55)",
                     zeroline=False,
                     range=[0, df_forecast["Prediksi_Cup"].max() * 1.2],
                 ),
-                margin=dict(l=4, r=4, t=6, b=4),
-                height=245,
+                margin=dict(l=2, r=2, t=4, b=2),
+                height=195,
             )
             st.plotly_chart(
                 fig_fc, use_container_width=True, config={"displayModeBar": False}
@@ -1017,5 +1037,5 @@ with tab_prediksi:
                 ],
                 use_container_width=True,
                 hide_index=True,
-                height=245,
+                height=195,
             )
