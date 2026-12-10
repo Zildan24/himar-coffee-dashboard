@@ -16,7 +16,7 @@ st.set_page_config(
 )
 
 # ==============================================================================
-# CUSTOM CSS — HEADER DI ATAS, NAVBAR DI BAWAH HEADER & ZERO-SCROLL VIEWPORT
+# CUSTOM CSS — HEADER DI ATAS, NAVBAR DI BAWAH, TOMBOL SIDEBAR AKTIF & ZERO-SCROLL
 # ==============================================================================
 st.markdown(
     """
@@ -34,12 +34,40 @@ st.markdown(
     --border-latte: #E5D5C3;
 }
 
-/* Sembunyikan toolbar atas & footer bawaan Streamlit */
+/* Header transparan tanpa memakan tinggi layar, tombol sidebar tetap aktif */
 header[data-testid="stHeader"] {
     background: transparent !important;
-    height: 1.5rem !important;
+    height: 0px !important;
+    overflow: visible !important;
+    pointer-events: none !important;
 }
-#MainMenu, footer, .stDeployButton, div[data-testid="stToolbar"] {
+header[data-testid="stHeader"] [data-testid="stToolbar"],
+header[data-testid="stHeader"] [data-testid="collapsedControl"],
+[data-testid="stSidebarCollapsedControl"] {
+    pointer-events: auto !important;
+    visibility: visible !important;
+    display: flex !important;
+}
+
+/* Tombol pembuka sidebar (>>) bertema krem kopi di pojok kiri atas */
+[data-testid="collapsedControl"],
+[data-testid="stSidebarCollapsedControl"] {
+    top: 0.45rem !important;
+    left: 0.45rem !important;
+    background-color: #EFE2D2 !important;
+    border: 1px solid #E5D5C3 !important;
+    border-radius: 8px !important;
+    padding: 2px 6px !important;
+    box-shadow: 0 2px 6px rgba(74, 44, 24, 0.12) !important;
+}
+[data-testid="collapsedControl"] svg,
+[data-testid="stSidebarCollapsedControl"] svg {
+    fill: #4A2C18 !important;
+    color: #4A2C18 !important;
+}
+
+/* Sembunyikan hanya menu titik tiga & tombol Deploy/Fork di kanan atas */
+#MainMenu, footer, .stDeployButton, [data-testid="stAppDeployButton"], [data-testid="stMainMenu"] {
     display: none !important;
 }
 
@@ -57,7 +85,7 @@ header[data-testid="stHeader"] {
 .block-container {
     padding-top: 0.55rem !important;
     padding-bottom: 0.35rem !important;
-    padding-left: 1.6rem !important;
+    padding-left: 2.6rem !important;
     padding-right: 1.6rem !important;
     max-width: 100% !important;
 }
@@ -127,7 +155,7 @@ section[data-testid="stSidebar"] span[data-baseweb="tag"] {
     white-space: nowrap;
 }
 
-/* Navigator Pill Capsule Tepat di Bawah Header (Tidak Bertumpuk) */
+/* Navigator Pill Capsule Tepat di Bawah Header */
 .stTabs {
     margin-top: 2px !important;
 }
