@@ -154,7 +154,7 @@ header[data-testid="stHeader"] [data-testid="collapsedControl"],
 }}
 
 /* ==========================================================================
-   STYLING SIDEBAR — BERSIH, KONTRAST TINGGI & BEBAS BUG IKON MATERIAL
+   STYLING SIDEBAR — BERSIH, KONTRAST TINGGI & BEBAS BUG KOTAK PUTIH
    ========================================================================== */
 {st_sidebar_bg_css}
 
@@ -166,8 +166,8 @@ section[data-testid="stSidebar"] > div:first-child {{
 section[data-testid="stSidebar"] div[data-testid="stSidebarHeader"] {{
     padding: 0.45rem 0.65rem 0 0.65rem !important;
     height: auto !important;
-    min-height: 1.6rem !important;
-    margin-bottom: -0.6rem !important;
+    min-height: 1.5rem !important;
+    margin-bottom: -0.5rem !important;
 }}
 section[data-testid="stSidebar"] div[data-testid="stSidebarHeader"] button svg {{
     fill: #F5E6D3 !important;
@@ -180,7 +180,7 @@ section[data-testid="stSidebar"] div[data-testid="stSidebarUserContent"] {{
     padding-bottom: 1.1rem !important;
 }}
 section[data-testid="stSidebar"] div[data-testid="stVerticalBlock"] {{
-    gap: 0.42rem !important;
+    gap: 0.48rem !important;
 }}
 
 /* Lindungi font ikon bawaan Streamlit agar tidak berubah menjadi teks ligature */
@@ -235,8 +235,8 @@ section[data-testid="stSidebar"] label {{
     display: flex;
     align-items: center;
     gap: 10px;
-    margin: 6px 0 6px 0;
-    clear: both;
+    padding: 4px 0;
+    margin: 2px 0;
 }}
 .bean-divider::before,
 .bean-divider::after {{
@@ -248,11 +248,11 @@ section[data-testid="stSidebar"] label {{
 
 /* 3. Kartu Section di Sidebar (Menggunakan st.container(border=True)) */
 section[data-testid="stSidebar"] div[data-testid="stVerticalBlockBorderWrapper"] {{
-    background: rgba(38, 19, 8, 0.62) !important;
-    border: 1px solid rgba(235, 198, 160, 0.26) !important;
+    background: rgba(38, 19, 8, 0.65) !important;
+    border: 1px solid rgba(235, 198, 160, 0.28) !important;
     border-radius: 14px !important;
     padding: 10px 12px 12px 12px !important;
-    box-shadow: 0 4px 14px rgba(15, 7, 2, 0.25) !important;
+    box-shadow: 0 4px 14px rgba(15, 7, 2, 0.28) !important;
     backdrop-filter: blur(4px);
 }}
 
@@ -261,7 +261,7 @@ section[data-testid="stSidebar"] div[data-testid="stVerticalBlockBorderWrapper"]
     align-items: center;
     justify-content: space-between;
     padding-bottom: 7px;
-    margin-bottom: 6px;
+    margin-bottom: 4px;
     border-bottom: 1px solid rgba(235, 198, 160, 0.16);
 }}
 .sb-card-title {{
@@ -271,8 +271,9 @@ section[data-testid="stSidebar"] div[data-testid="stVerticalBlockBorderWrapper"]
     font-size: 11px;
     font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 0.65px;
+    letter-spacing: 0.6px;
     color: #F7E8D6 !important;
+    white-space: nowrap;
 }}
 
 /* 4. Radio Button Custom di dalam Kartu Sumber Data */
@@ -310,12 +311,12 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label[data-checked="true
     font-weight: 600;
     color: #F5E6D3 !important;
     margin-top: 6px;
-    margin-bottom: 3px;
+    margin-bottom: 2px;
 }}
 
-/* 6. File Uploader (Unggah File Penjualan — Bersih Tanpa Teks Ligature Ganda) */
+/* 6. File Uploader (Unggah File Penjualan — Bersih & Rapi) */
 section[data-testid="stSidebar"] section[data-testid="stFileUploaderDropzone"] {{
-    background-color: rgba(42, 22, 10, 0.65) !important;
+    background-color: rgba(42, 22, 10, 0.68) !important;
     border: 1.5px dashed rgba(235, 198, 160, 0.38) !important;
     border-radius: 12px !important;
     padding: 12px 10px !important;
@@ -353,22 +354,31 @@ section[data-testid="stSidebar"] section[data-testid="stFileUploaderDropzone"]::
     margin-top: 6px;
 }}
 
-/* 7. Input Box: Selectbox, MultiSelect, DateInput, TextInput (Kontras Tinggi!) */
-section[data-testid="stSidebar"] .stSelectbox div[data-baseweb="select"] > div,
-section[data-testid="stSidebar"] .stMultiSelect div[data-baseweb="select"] > div,
-section[data-testid="stSidebar"] .stDateInput div[data-baseweb="input"],
-section[data-testid="stSidebar"] .stTextInput div[data-baseweb="input"] {{
+/* 7. Input Box: Selectbox, MultiSelect, DateInput, TextInput (Kunci Background Coklat Tua) */
+section[data-testid="stSidebar"] [data-baseweb="select"] > div,
+section[data-testid="stSidebar"] [data-baseweb="select"] > div > div,
+section[data-testid="stSidebar"] [data-baseweb="input"],
+section[data-testid="stSidebar"] [data-baseweb="base-input"] {{
     background-color: #4A2B17 !important;
+    border-color: rgba(235, 198, 160, 0.34) !important;
+    color: #FFF7EE !important;
+}}
+section[data-testid="stSidebar"] [data-baseweb="select"] > div,
+section[data-testid="stSidebar"] [data-baseweb="input"] {{
     border: 1px solid rgba(235, 198, 160, 0.34) !important;
     border-radius: 9px !important;
-    color: #FFF7EE !important;
+}}
+section[data-testid="stSidebar"] [data-baseweb="select"] > div:hover,
+section[data-testid="stSidebar"] [data-baseweb="input"]:hover {{
+    border-color: #E5984B !important;
 }}
 
 /* Teks di dalam Selectbox, DateInput & TextInput agar terang dan terbaca jelas */
-section[data-testid="stSidebar"] .stSelectbox div[data-baseweb="select"] span,
-section[data-testid="stSidebar"] .stSelectbox div[data-baseweb="select"] div,
-section[data-testid="stSidebar"] .stDateInput input,
-section[data-testid="stSidebar"] .stTextInput input {{
+section[data-testid="stSidebar"] [data-baseweb="select"] span,
+section[data-testid="stSidebar"] [data-baseweb="select"] div,
+section[data-testid="stSidebar"] [data-baseweb="input"] input,
+section[data-testid="stSidebar"] [data-baseweb="base-input"] input {{
+    background-color: transparent !important;
     color: #FFF7EE !important;
     -webkit-text-fill-color: #FFF7EE !important;
     font-size: 12px !important;
@@ -573,94 +583,35 @@ section[data-testid="stSidebar"] span[data-baseweb="tag"] svg {{
 
 
 # ==============================================================================
-# IKON SVG RINGKAS UNTUK HEADER, SIDEBAR & KARTU KPI
+# IKON SVG RINGKAS (SATU BARIS PADAT AGAR TIDAK TERBACA SEBAGAI CODE BLOCK)
 # ==============================================================================
-SVG_LOGO_CUP = """
-<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#FFF9F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
-  <line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/>
-</svg>
-"""
+SVG_LOGO_CUP = '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#FFF9F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>'
 
-SVG_BEAN = """
-<svg width="14" height="14" viewBox="0 0 24 24" fill="#D4A77A">
-  <ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(25 12 12)"/>
-  <path d="M9 5c2 4 2 10 0 14" stroke="#361E10" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-</svg>
-"""
+SVG_BEAN = '<svg width="14" height="14" viewBox="0 0 24 24" fill="#D4A77A"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(25 12 12)"/><path d="M9 5c2 4 2 10 0 14" stroke="#361E10" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>'
 
-SVG_FOLDER_MINI = """
-<svg width="14" height="14" viewBox="0 0 24 24" fill="#E5C4A1">
-  <path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/>
-</svg>
-"""
+SVG_FOLDER_MINI = '<svg width="14" height="14" viewBox="0 0 24 24" fill="#E5C4A1"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>'
 
-SVG_FILTER_MINI = """
-<svg width="14" height="14" viewBox="0 0 24 24" fill="#E5C4A1">
-  <path d="M3 4h18l-7 8v6l-4 2v-8L3 4z"/>
-</svg>
-"""
+SVG_FILTER_MINI = '<svg width="14" height="14" viewBox="0 0 24 24" fill="#E5C4A1"><path d="M3 4h18l-7 8v6l-4 2v-8L3 4z"/></svg>'
 
-SVG_CHEVRON_UP = """
-<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#E5C4A1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-  <polyline points="18 15 12 9 6 15"/>
-</svg>
-"""
+SVG_CHEVRON_UP = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#E5C4A1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>'
 
-SVG_UPLOAD_CLOUD = """
-<svg width="15" height="15" viewBox="0 0 24 24" fill="#E5C4A1">
-  <path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/>
-</svg>
-"""
+SVG_UPLOAD_CLOUD = '<svg width="15" height="15" viewBox="0 0 24 24" fill="#E5C4A1"><path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/></svg>'
 
-SVG_CAL_MINI = """
-<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E5C4A1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
-</svg>
-"""
+SVG_CAL_MINI = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E5C4A1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>'
 
-SVG_CLOCK_MINI = """
-<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E5C4A1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
-</svg>
-"""
+SVG_CLOCK_MINI = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E5C4A1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>'
 
-SVG_GRID_MINI = """
-<svg width="14" height="14" viewBox="0 0 24 24" fill="#E5C4A1">
-  <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/>
-  <rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/>
-</svg>
-"""
+SVG_GRID_MINI = '<svg width="14" height="14" viewBox="0 0 24 24" fill="#E5C4A1"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>'
 
-SVG_STORE_MINI = """
-<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E5C4A1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
-</svg>
-"""
+SVG_STORE_MINI = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E5C4A1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>'
 
-SVG_KPI_CUP = """
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4A2C18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
-</svg>
-"""
+SVG_KPI_CUP = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4A2C18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/></svg>'
 
-SVG_KPI_COIN = """
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4A2C18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  <circle cx="12" cy="12" r="9"/><path d="M14.8 9A2 2 0 0 0 13 8h-2a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4h-2a2 2 0 0 1-1.8-1"/><path d="M12 6v2m0 8v2"/>
-</svg>
-"""
+SVG_KPI_COIN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4A2C18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.8 9A2 2 0 0 0 13 8h-2a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4h-2a2 2 0 0 1-1.8-1"/><path d="M12 6v2m0 8v2"/></svg>'
 
-SVG_KPI_CAL = """
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4A2C18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
-</svg>
-"""
+SVG_KPI_CAL = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4A2C18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>'
 
-SVG_KPI_TAG = """
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4A2C18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/>
-</svg>
-"""
+SVG_KPI_TAG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4A2C18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>'
 
 
 # ==============================================================================
@@ -750,28 +701,14 @@ def train_demand_model(df: pd.DataFrame):
 # SIDEBAR: PEMBARUAN DATA & FILTER ANALISIS BISNIS (RAPI & TERBACA JELAS)
 # ==============================================================================
 st.sidebar.markdown(
-    f"""
-    <div class="sidebar-hero-brand">
-        <div class="sidebar-hero-icon">{SVG_LOGO_CUP}</div>
-        <div>
-            <div class="sidebar-hero-title">HIMAR COFFEE</div>
-            <div class="sidebar-hero-sub">Garut - Coffee &amp; Community</div>
-        </div>
-    </div>
-    <div class="bean-divider">{SVG_BEAN}</div>
-    """,
+    f'<div class="sidebar-hero-brand"><div class="sidebar-hero-icon">{SVG_LOGO_CUP}</div><div><div class="sidebar-hero-title">HIMAR COFFEE</div><div class="sidebar-hero-sub">Garut - Coffee &amp; Community</div></div></div><div class="bean-divider">{SVG_BEAN}</div>',
     unsafe_allow_html=True,
 )
 
 # KARTU 1: SUMBER DATA PENJUALAN
 with st.sidebar.container(border=True):
     st.markdown(
-        f"""
-        <div class="sb-card-header">
-            <div class="sb-card-title">{SVG_FOLDER_MINI}<span>SUMBER DATA PENJUALAN</span></div>
-            {SVG_CHEVRON_UP}
-        </div>
-        """,
+        f'<div class="sb-card-header"><div class="sb-card-title">{SVG_FOLDER_MINI}<span>SUMBER DATA PENJUALAN</span></div>{SVG_CHEVRON_UP}</div>',
         unsafe_allow_html=True,
     )
     data_source_mode = st.radio(
@@ -832,12 +769,7 @@ st.sidebar.markdown(f'<div class="bean-divider">{SVG_BEAN}</div>', unsafe_allow_
 # KARTU 2: FILTER TAMPILAN
 with st.sidebar.container(border=True):
     st.markdown(
-        f"""
-        <div class="sb-card-header">
-            <div class="sb-card-title">{SVG_FILTER_MINI}<span>FILTER TAMPILAN</span></div>
-            {SVG_CHEVRON_UP}
-        </div>
-        """,
+        f'<div class="sb-card-header"><div class="sb-card-title">{SVG_FILTER_MINI}<span>FILTER TAMPILAN</span></div>{SVG_CHEVRON_UP}</div>',
         unsafe_allow_html=True,
     )
 
@@ -919,14 +851,7 @@ if df_filtered.empty:
 # HEADER BRAND DI ATAS, NAVIGATOR DI BAWAH HEADER
 # ==============================================================================
 st.markdown(
-    f"""
-    <div class="brand-inline-bar">
-        <div class="brand-logo-sm">{SVG_LOGO_CUP}</div>
-        <span class="brand-title-sm">Himar Coffee Garut</span>
-        <span class="brand-divider-dot">•</span>
-        <span class="brand-subtitle-inline">Dasbor Analitik & Prediksi Penjualan</span>
-    </div>
-    """,
+    f'<div class="brand-inline-bar"><div class="brand-logo-sm">{SVG_LOGO_CUP}</div><span class="brand-title-sm">Himar Coffee Garut</span><span class="brand-divider-dot">•</span><span class="brand-subtitle-inline">Dasbor Analitik & Prediksi Penjualan</span></div>',
     unsafe_allow_html=True,
 )
 
@@ -955,54 +880,22 @@ with tab_bisnis:
     c1, c2, c3, c4 = st.columns(4)
     with c1:
         st.markdown(
-            f"""
-            <div class="kpi-card">
-                <div class="kpi-icon-circle">{SVG_KPI_CUP}</div>
-                <div class="kpi-text-wrap">
-                    <div class="kpi-label">Total Penjualan</div>
-                    <div class="kpi-value">{total_cup:,} Cup</div>
-                </div>
-            </div>
-            """,
+            f'<div class="kpi-card"><div class="kpi-icon-circle">{SVG_KPI_CUP}</div><div class="kpi-text-wrap"><div class="kpi-label">Total Penjualan</div><div class="kpi-value">{total_cup:,} Cup</div></div></div>',
             unsafe_allow_html=True,
         )
     with c2:
         st.markdown(
-            f"""
-            <div class="kpi-card">
-                <div class="kpi-icon-circle">{SVG_KPI_COIN}</div>
-                <div class="kpi-text-wrap">
-                    <div class="kpi-label">Pendapatan Bersih</div>
-                    <div class="kpi-value">Rp {total_omset:,.0f}</div>
-                </div>
-            </div>
-            """,
+            f'<div class="kpi-card"><div class="kpi-icon-circle">{SVG_KPI_COIN}</div><div class="kpi-text-wrap"><div class="kpi-label">Pendapatan Bersih</div><div class="kpi-value">Rp {total_omset:,.0f}</div></div></div>',
             unsafe_allow_html=True,
         )
     with c3:
         st.markdown(
-            f"""
-            <div class="kpi-card">
-                <div class="kpi-icon-circle">{SVG_KPI_CAL}</div>
-                <div class="kpi-text-wrap">
-                    <div class="kpi-label">Rata-Rata Harian</div>
-                    <div class="kpi-value">{avg_daily_cup:.1f} Cup / Hari</div>
-                </div>
-            </div>
-            """,
+            f'<div class="kpi-card"><div class="kpi-icon-circle">{SVG_KPI_CAL}</div><div class="kpi-text-wrap"><div class="kpi-label">Rata-Rata Harian</div><div class="kpi-value">{avg_daily_cup:.1f} Cup / Hari</div></div></div>',
             unsafe_allow_html=True,
         )
     with c4:
         st.markdown(
-            f"""
-            <div class="kpi-card">
-                <div class="kpi-icon-circle">{SVG_KPI_TAG}</div>
-                <div class="kpi-text-wrap">
-                    <div class="kpi-label">Rata-Rata Per Struk</div>
-                    <div class="kpi-value">Rp {avg_order_val:,.0f}</div>
-                </div>
-            </div>
-            """,
+            f'<div class="kpi-card"><div class="kpi-icon-circle">{SVG_KPI_TAG}</div><div class="kpi-text-wrap"><div class="kpi-label">Rata-Rata Per Struk</div><div class="kpi-value">Rp {avg_order_val:,.0f}</div></div></div>',
             unsafe_allow_html=True,
         )
 
@@ -1272,55 +1165,22 @@ with tab_prediksi:
         r1, r2, r3, r4 = st.columns(4)
         with r1:
             st.markdown(
-                f"""
-                <div class="kpi-card">
-                    <div class="kpi-icon-circle">{SVG_KPI_CUP}</div>
-                    <div class="kpi-text-wrap">
-                        <div class="kpi-label">Estimasi ({hari_map[dow]})</div>
-                        <div class="kpi-value">{adjusted_cup} Cup</div>
-                    </div>
-                </div>
-                """,
+                f'<div class="kpi-card"><div class="kpi-icon-circle">{SVG_KPI_CUP}</div><div class="kpi-text-wrap"><div class="kpi-label">Estimasi ({hari_map[dow]})</div><div class="kpi-value">{adjusted_cup} Cup</div></div></div>',
                 unsafe_allow_html=True,
             )
         with r2:
             st.markdown(
-                f"""
-                <div class="kpi-card">
-                    <div class="kpi-icon-circle">{SVG_KPI_COIN}</div>
-                    <div class="kpi-text-wrap">
-                        <div class="kpi-label">Proyeksi Omset</div>
-                        <div class="kpi-value">Rp {est_omset:,.0f}</div>
-                    </div>
-                </div>
-                """,
+                f'<div class="kpi-card"><div class="kpi-icon-circle">{SVG_KPI_COIN}</div><div class="kpi-text-wrap"><div class="kpi-label">Proyeksi Omset</div><div class="kpi-value">Rp {est_omset:,.0f}</div></div></div>',
                 unsafe_allow_html=True,
             )
         with r3:
             st.markdown(
-                f"""
-                <div class="kpi-card">
-                    <div class="kpi-icon-circle">{SVG_KPI_CAL}</div>
-                    <div class="kpi-text-wrap">
-                        <div class="kpi-label">Rekomendasi Shift</div>
-                        <div class="kpi-value" style="font-size:15px;">{rekomendasi_staf}</div>
-                    </div>
-                </div>
-                """,
+                f'<div class="kpi-card"><div class="kpi-icon-circle">{SVG_KPI_CAL}</div><div class="kpi-text-wrap"><div class="kpi-label">Rekomendasi Shift</div><div class="kpi-value" style="font-size:15px;">{rekomendasi_staf}</div></div></div>',
                 unsafe_allow_html=True,
             )
         with r4:
             st.markdown(
-                f"""
-                <div class="kpi-card">
-                    <div class="kpi-icon-circle">{SVG_KPI_TAG}</div>
-                    <div class="kpi-text-wrap">
-                        <div class="kpi-label">Kebutuhan Bahan</div>
-                        <div class="kpi-value" style="font-size:15px;">{kebutuhan_kopi_kg:.2f} kg Kopi</div>
-                        <div class="kpi-sub">{kebutuhan_susu_liter:.1f} L Susu • {adjusted_cup} Cup</div>
-                    </div>
-                </div>
-                """,
+                f'<div class="kpi-card"><div class="kpi-icon-circle">{SVG_KPI_TAG}</div><div class="kpi-text-wrap"><div class="kpi-label">Kebutuhan Bahan</div><div class="kpi-value" style="font-size:15px;">{kebutuhan_kopi_kg:.2f} kg Kopi</div><div class="kpi-sub">{kebutuhan_susu_liter:.1f} L Susu • {adjusted_cup} Cup</div></div></div>',
                 unsafe_allow_html=True,
             )
 
