@@ -80,7 +80,7 @@ else:
     """
 
 # ==============================================================================
-# CUSTOM CSS — HEADER DI ATAS, NAVBAR DI BAWAH, SIDEBAR RAPI & ZERO-SCROLL
+# CUSTOM CSS — HEADER DI ATAS, NAVBAR DI BAWAH, SIDEBAR & FILTER SUPER RAPI
 # ==============================================================================
 st.markdown(
     f"""
@@ -154,7 +154,7 @@ header[data-testid="stHeader"] [data-testid="collapsedControl"],
 }}
 
 /* ==========================================================================
-   STYLING SIDEBAR — FILTER & INPUT COKLAT TUA KONTRAST TINGGI TANPA KOTAK PUTIH
+   STYLING SIDEBAR — RAPI, RINGKAS, TANPA KOTAK PUTIH & TANPA TUMPANG TINDIH
    ========================================================================== */
 {st_sidebar_bg_css}
 
@@ -162,12 +162,12 @@ section[data-testid="stSidebar"] > div:first-child {{
     background: transparent !important;
 }}
 
-/* Posisi tombol tutup (<<) dan padding atas sidebar yang ringkas */
+/* Posisi tombol tutup (<<) dan padding atas sidebar */
 section[data-testid="stSidebar"] div[data-testid="stSidebarHeader"] {{
     padding: 0.35rem 0.6rem 0 0.6rem !important;
     height: auto !important;
     min-height: 1.4rem !important;
-    margin-bottom: -0.4rem !important;
+    margin-bottom: -0.35rem !important;
 }}
 section[data-testid="stSidebar"] div[data-testid="stSidebarHeader"] button svg {{
     fill: #F5E6D3 !important;
@@ -179,8 +179,15 @@ section[data-testid="stSidebar"] div[data-testid="stSidebarUserContent"] {{
     padding-right: 0.85rem !important;
     padding-bottom: 0.9rem !important;
 }}
+
+/* Jarak antar elemen di dalam sidebar agar label tidak pernah tertutup input */
 section[data-testid="stSidebar"] div[data-testid="stVerticalBlock"] {{
-    gap: 0.35rem !important;
+    gap: 0.42rem !important;
+}}
+section[data-testid="stSidebar"] .stElementContainer,
+section[data-testid="stSidebar"] div[data-testid="element-container"] {{
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
 }}
 
 /* Lindungi font ikon bawaan Streamlit agar tidak berubah menjadi teks ligature */
@@ -235,8 +242,8 @@ section[data-testid="stSidebar"] label {{
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 2px 0;
-    margin: 2px 0;
+    padding: 3px 0;
+    margin: 1px 0;
 }}
 .bean-divider::before,
 .bean-divider::after {{
@@ -251,7 +258,7 @@ section[data-testid="stSidebar"] div[data-testid="stVerticalBlockBorderWrapper"]
     background: rgba(38, 19, 8, 0.68) !important;
     border: 1px solid rgba(235, 198, 160, 0.28) !important;
     border-radius: 14px !important;
-    padding: 9px 11px 11px 11px !important;
+    padding: 10px 12px 12px 12px !important;
     box-shadow: 0 4px 14px rgba(15, 7, 2, 0.28) !important;
     backdrop-filter: blur(4px);
 }}
@@ -261,7 +268,7 @@ section[data-testid="stSidebar"] div[data-testid="stVerticalBlockBorderWrapper"]
     align-items: center;
     justify-content: space-between;
     padding-bottom: 6px;
-    margin-bottom: 4px;
+    margin-bottom: 2px;
     border-bottom: 1px solid rgba(235, 198, 160, 0.16);
 }}
 .sb-card-title {{
@@ -281,7 +288,7 @@ section[data-testid="stSidebar"] div[role="radiogroup"] {{
     background: transparent !important;
     border: none !important;
     padding: 0 !important;
-    gap: 5px !important;
+    gap: 6px !important;
 }}
 section[data-testid="stSidebar"] div[role="radiogroup"] label {{
     padding: 2px 2px !important;
@@ -302,7 +309,7 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label[data-checked="true
     background-color: #D67D29 !important;
 }}
 
-/* 5. Label Field dengan Ikon Krem di Kiri (Diberi jarak bawah agar tidak bertabrakan) */
+/* 5. Label Field dengan Ikon Krem di Kiri (Jarak jelas di atas setiap input) */
 .field-icon-label {{
     display: flex;
     align-items: center;
@@ -310,9 +317,10 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label[data-checked="true
     font-size: 11.5px;
     font-weight: 600;
     color: #F5E6D3 !important;
-    margin-top: 6px;
-    margin-bottom: 4px;
-    line-height: 1.2;
+    margin-top: 4px;
+    margin-bottom: 2px;
+    padding-bottom: 1px;
+    line-height: 1.25;
 }}
 
 /* 6. File Uploader (Unggah File Penjualan) */
@@ -355,95 +363,75 @@ section[data-testid="stSidebar"] section[data-testid="stFileUploaderDropzone"]::
     margin-top: 5px;
 }}
 
-/* 7. KUNCI PAKSA SEMUA LAPISAN INPUT FILTER AGAR BERWARNA COKLAT TUA (#432513) */
-section[data-testid="stSidebar"] [data-testid="stSelectbox"] > div,
-section[data-testid="stSidebar"] [data-testid="stMultiSelect"] > div,
-section[data-testid="stSidebar"] [data-testid="stDateInput"] > div,
-section[data-testid="stSidebar"] [data-testid="stTextInput"] > div,
-section[data-testid="stSidebar"] div[data-baseweb="select"],
+/* 7. INPUT FILTER RAMPING & SERAGAM COKLAT TUA (TIDAK MENUTUPI LABEL) */
 section[data-testid="stSidebar"] div[data-baseweb="select"] > div,
-section[data-testid="stSidebar"] div[data-baseweb="select"] > div > div,
 section[data-testid="stSidebar"] div[data-baseweb="input"],
-section[data-testid="stSidebar"] div[data-baseweb="base-input"] {{
-    background-color: #432513 !important;
-    background: #432513 !important;
+section[data-testid="stSidebar"] div[data-baseweb="base-input"],
+section[data-testid="stSidebar"] [data-testid="stPopover"] > button {{
+    background-color: #462714 !important;
+    background: #462714 !important;
+    border: 1px solid rgba(235, 198, 160, 0.36) !important;
+    border-radius: 8px !important;
+    min-height: 32px !important;
+    height: 32px !important;
+    padding: 0 10px !important;
     color: #FFF7EE !important;
+    box-shadow: none !important;
 }}
 
-/* Bingkai luar input filter yang rapi */
-section[data-testid="stSidebar"] div[data-baseweb="select"] > div,
-section[data-testid="stSidebar"] div[data-baseweb="input"] {{
-    border: 1px solid rgba(235, 198, 160, 0.34) !important;
-    border-radius: 9px !important;
-    min-height: 34px !important;
-}}
 section[data-testid="stSidebar"] div[data-baseweb="select"] > div:hover,
-section[data-testid="stSidebar"] div[data-baseweb="input"]:hover {{
+section[data-testid="stSidebar"] div[data-baseweb="input"]:hover,
+section[data-testid="stSidebar"] [data-testid="stPopover"] > button:hover {{
     border-color: #E5984B !important;
+    background-color: #542F18 !important;
 }}
 
-/* Ukuran font teks input diperkecil sedikit agar tanggal & cakupan data muat utuh */
+/* Teks di dalam Selectbox, DateInput & Popover Button agar muat 1 baris utuh */
 section[data-testid="stSidebar"] div[data-baseweb="select"] span,
 section[data-testid="stSidebar"] div[data-baseweb="select"] div,
 section[data-testid="stSidebar"] div[data-baseweb="input"] input,
-section[data-testid="stSidebar"] div[data-baseweb="base-input"] input {{
+section[data-testid="stSidebar"] div[data-baseweb="base-input"] input,
+section[data-testid="stSidebar"] [data-testid="stPopover"] > button p {{
     background-color: transparent !important;
     color: #FFF7EE !important;
     -webkit-text-fill-color: #FFF7EE !important;
-    font-size: 11.2px !important;
+    font-size: 11px !important;
     font-weight: 500 !important;
-    padding-top: 2px !important;
-    padding-bottom: 2px !important;
+    line-height: 1.2 !important;
+}}
+
+/* Rata kiri isi tombol Popover Filter Kategori & Kanal */
+section[data-testid="stSidebar"] [data-testid="stPopover"] > button {{
+    width: 100% !important;
+    justify-content: space-between !important;
+}}
+section[data-testid="stSidebar"] [data-testid="stPopover"] > button > div {{
+    width: 100% !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
 }}
 
 /* Ikon panah & kalender di dalam input */
 section[data-testid="stSidebar"] [data-testid="stSelectbox"] svg,
-section[data-testid="stSidebar"] [data-testid="stMultiSelect"] svg,
-section[data-testid="stSidebar"] [data-testid="stDateInput"] svg {{
+section[data-testid="stSidebar"] [data-testid="stDateInput"] svg,
+section[data-testid="stSidebar"] [data-testid="stPopover"] svg {{
     fill: #E5C4A1 !important;
     color: #E5C4A1 !important;
-    width: 15px !important;
-    height: 15px !important;
+    width: 14px !important;
+    height: 14px !important;
 }}
 
-/* 8. Kotak MultiSelect Compact & Tag Pill Coklat Caramel (Hapus Merah Bawaan!) */
-section[data-testid="stSidebar"] [data-testid="stMultiSelect"] div[data-baseweb="select"] > div {{
-    max-height: 68px !important;
-    overflow-y: auto !important;
-    padding: 3px 6px !important;
-    align-items: center !important;
+/* Styling Popover Dropdown Checklist Kategori & Kanal */
+div[data-testid="stPopoverBody"] {{
+    background-color: #3B2010 !important;
+    border: 1px solid rgba(235, 198, 160, 0.38) !important;
+    border-radius: 12px !important;
+    padding: 10px 12px !important;
 }}
-/* Scrollbar tipis untuk kotak multiselect */
-section[data-testid="stSidebar"] [data-testid="stMultiSelect"] div[data-baseweb="select"] > div::-webkit-scrollbar {{
-    width: 4px;
-}}
-section[data-testid="stSidebar"] [data-testid="stMultiSelect"] div[data-baseweb="select"] > div::-webkit-scrollbar-thumb {{
-    background: rgba(229, 152, 75, 0.5);
-    border-radius: 4px;
-}}
-
-/* Override total warna merah pada tag multiselect */
-section[data-testid="stSidebar"] span[data-baseweb="tag"],
-section[data-testid="stSidebar"] [data-testid="stMultiSelect"] span[data-baseweb="tag"] {{
-    background-color: #633B22 !important;
-    background: #633B22 !important;
-    border: 1px solid rgba(235, 198, 160, 0.45) !important;
+div[data-testid="stPopoverBody"] label p {{
     color: #FFF7EE !important;
-    border-radius: 6px !important;
-    font-size: 10px !important;
-    font-weight: 600 !important;
-    height: 21px !important;
-    padding: 0 6px !important;
-    margin: 1.5px !important;
-}}
-section[data-testid="stSidebar"] span[data-baseweb="tag"] span {{
-    color: #FFF7EE !important;
-    font-size: 10px !important;
-}}
-section[data-testid="stSidebar"] span[data-baseweb="tag"] svg {{
-    fill: #E5C4A1 !important;
-    width: 11px !important;
-    height: 11px !important;
+    font-size: 12px !important;
 }}
 
 /* ==========================================================================
@@ -803,7 +791,7 @@ df_trx = preprocess_transactions(bundle["Transaksi"])
 
 st.sidebar.markdown(f'<div class="bean-divider">{SVG_BEAN}</div>', unsafe_allow_html=True)
 
-# KARTU 2: FILTER TAMPILAN
+# KARTU 2: FILTER TAMPILAN (COMPACT POPOVER CHECKLIST — BERSIH TANPA TAG BERTUMPUK)
 with st.sidebar.container(border=True):
     st.markdown(
         f'<div class="sb-card-header"><div class="sb-card-title">{SVG_FILTER_MINI}<span>FILTER TAMPILAN</span></div>{SVG_CHEVRON_UP}</div>',
@@ -843,29 +831,29 @@ with st.sidebar.container(border=True):
         label_visibility="collapsed",
     )
 
+    # Filter Kategori Menu pakai Popover Checklist agar rapi 1 baris
     kategori_options = sorted(df_scope["Nama_Kategori"].dropna().unique().tolist())
     st.markdown(
         f'<div class="field-icon-label">{SVG_GRID_MINI}<span>Kategori Menu:</span></div>',
         unsafe_allow_html=True,
     )
-    selected_kategori = st.multiselect(
-        "Kategori Menu:",
-        options=kategori_options,
-        default=kategori_options,
-        label_visibility="collapsed",
-    )
+    selected_kategori = []
+    with st.popover(f"Pilih Kategori ({len(kategori_options)} aktif)", use_container_width=True):
+        for kat in kategori_options:
+            if st.checkbox(kat, value=True, key=f"chk_kat_{kat}"):
+                selected_kategori.append(kat)
 
+    # Filter Kanal Penjualan pakai Popover Checklist agar rapi 1 baris
     kanal_options = sorted(df_scope["Kanal_Penjualan"].dropna().unique().tolist())
     st.markdown(
         f'<div class="field-icon-label">{SVG_STORE_MINI}<span>Kanal Penjualan:</span></div>',
         unsafe_allow_html=True,
     )
-    selected_kanal = st.multiselect(
-        "Kanal Penjualan:",
-        options=kanal_options,
-        default=kanal_options,
-        label_visibility="collapsed",
-    )
+    selected_kanal = []
+    with st.popover(f"Pilih Kanal ({len(kanal_options)} aktif)", use_container_width=True):
+        for knl in kanal_options:
+            if st.checkbox(knl, value=True, key=f"chk_knl_{knl}"):
+                selected_kanal.append(knl)
 
 if len(date_range) == 2:
     start_d, end_d = pd.to_datetime(date_range[0]), pd.to_datetime(date_range[1])
@@ -880,7 +868,7 @@ df_filtered = df_scope[
 ].copy()
 
 if df_filtered.empty:
-    st.warning("Data kosong untuk kombinasi filter ini. Silakan sesuaikan filter di sidebar.")
+    st.warning("Data kosong untuk kombinasi filter ini. Silakan centang minimal 1 kategori/kanal di sidebar.")
     st.stop()
 
 
