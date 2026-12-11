@@ -1,3 +1,5 @@
+import base64
+import os
 import numpy as np
 import pandas as pd
 import plotly.express as px
@@ -15,15 +17,56 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 
+
+# ==============================================================================
+# FUNGSI MEMUAT GAMBAR BACKGROUND LOKAL KE BASE64 CSS
+# ==============================================================================
+@st.cache_data
+def get_base64_image(image_path: str) -> str:
+    if not os.path.exists(image_path):
+        return ""
+    with open(image_path, "rb") as img_file:
+        return base64.b64encode(img_file.read()).decode("utf-8")
+
+
+bg_base64 = get_base64_image("background dashboard himar.png")
+
+if bg_base64:
+    st_app_bg_css = f"""
+    .stApp {{
+        background-color: #F6EDE3;
+        background-image:
+            linear-gradient(rgba(246, 237, 227, 0.25), rgba(246, 237, 227, 0.25)),
+            url("data:image/png;base64,{bg_base64}");
+        background-size: cover;
+        background-position: center center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        color: var(--espresso);
+    }}
+    """
+else:
+    st_app_bg_css = """
+    .stApp {
+        background-color: var(--bg-cream);
+        background-image:
+            radial-gradient(ellipse at 82% -8%, rgba(214, 179, 142, 0.42) 0%, transparent 50%),
+            radial-gradient(ellipse at 15% 4%, rgba(232, 211, 188, 0.55) 0%, transparent 45%);
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        color: var(--espresso);
+    }
+    """
+
 # ==============================================================================
 # CUSTOM CSS — HEADER DI ATAS, NAVBAR DI BAWAH, SIDEBAR ESPRESSO & ZERO-SCROLL
 # ==============================================================================
 st.markdown(
-    """
+    f"""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
-:root {
+:root {{
     --bg-cream: #F6EDE3;
     --bg-card: #FDF9F4;
     --bg-icon: #EFE2D2;
@@ -33,26 +76,26 @@ st.markdown(
     --caramel-soft: #E5984B;
     --latte-text: #7A5C48;
     --border-latte: #E5D5C3;
-}
+}}
 
 /* Header transparan tanpa memakan tinggi layar, tombol sidebar tetap aktif */
-header[data-testid="stHeader"] {
+header[data-testid="stHeader"] {{
     background: transparent !important;
     height: 0px !important;
     overflow: visible !important;
     pointer-events: none !important;
-}
+}}
 header[data-testid="stHeader"] [data-testid="stToolbar"],
 header[data-testid="stHeader"] [data-testid="collapsedControl"],
-[data-testid="stSidebarCollapsedControl"] {
+[data-testid="stSidebarCollapsedControl"] {{
     pointer-events: auto !important;
     visibility: visible !important;
     display: flex !important;
-}
+}}
 
 /* Tombol pembuka sidebar (>>) bertema krem kopi di pojok kiri atas */
 [data-testid="collapsedControl"],
-[data-testid="stSidebarCollapsedControl"] {
+[data-testid="stSidebarCollapsedControl"] {{
     top: 0.45rem !important;
     left: 0.45rem !important;
     background-color: #EFE2D2 !important;
@@ -60,78 +103,71 @@ header[data-testid="stHeader"] [data-testid="collapsedControl"],
     border-radius: 8px !important;
     padding: 2px 6px !important;
     box-shadow: 0 2px 6px rgba(74, 44, 24, 0.12) !important;
-}
+}}
 [data-testid="collapsedControl"] svg,
-[data-testid="stSidebarCollapsedControl"] svg {
+[data-testid="stSidebarCollapsedControl"] svg {{
     fill: #4A2C18 !important;
     color: #4A2C18 !important;
-}
+}}
 
 /* Sembunyikan hanya menu titik tiga & tombol Deploy/Fork di kanan atas */
-#MainMenu, footer, .stDeployButton, [data-testid="stAppDeployButton"], [data-testid="stMainMenu"] {
+#MainMenu, footer, .stDeployButton, [data-testid="stAppDeployButton"], [data-testid="stMainMenu"] {{
     display: none !important;
-}
+}}
 
-/* Latar belakang utama */
-.stApp {
-    background-color: var(--bg-cream);
-    background-image:
-        radial-gradient(ellipse at 82% -8%, rgba(214, 179, 142, 0.42) 0%, transparent 50%),
-        radial-gradient(ellipse at 15% 4%, rgba(232, 211, 188, 0.55) 0%, transparent 45%);
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    color: var(--espresso);
-}
+/* Latar belakang utama (menggunakan background dashboard himar.png) */
+{st_app_bg_css}
 
 /* Container utama presisi agar muat 1 layar tanpa scrollbar */
-.block-container {
+.block-container {{
     padding-top: 0.55rem !important;
     padding-bottom: 0.35rem !important;
     padding-left: 2.6rem !important;
     padding-right: 1.6rem !important;
     max-width: 100% !important;
-}
+}}
 
 /* Jarak vertikal seimbang antar elemen di halaman utama */
-.main div[data-testid="stVerticalBlock"] > div {
+.main div[data-testid="stVerticalBlock"] > div {{
     gap: 0.38rem !important;
-}
+}}
 
 /* ==========================================================================
    STYLING SIDEBAR — TEMA ESPRESSO DARK BROWN & COMPACT TOP HEADER
    ========================================================================== */
-section[data-testid="stSidebar"] {
+section[data-testid="stSidebar"] {{
     background: linear-gradient(180deg, #3D2312 0%, #2A160A 100%) !important;
     border-right: 1px solid #59351E !important;
     box-shadow: 4px 0 18px rgba(32, 16, 6, 0.25) !important;
-}
+}}
 
 /* Hilangkan ruang kosong berlebih di atas logo sidebar */
-section[data-testid="stSidebar"] div[data-testid="stSidebarHeader"] {
+section[data-testid="stSidebar"] div[data-testid="stSidebarHeader"] {{
     padding: 0.45rem 0.75rem 0 0.75rem !important;
     height: auto !important;
     min-height: 2rem !important;
     margin-bottom: -0.75rem !important;
-}
-section[data-testid="stSidebar"] div[data-testid="stSidebarUserContent"] {
+}}
+section[data-testid="stSidebar"] div[data-testid="stSidebarUserContent"] {{
     padding-top: 0rem !important;
     padding-left: 0.95rem !important;
     padding-right: 0.95rem !important;
     padding-bottom: 1rem !important;
-}
-section[data-testid="stSidebar"] div[data-testid="stVerticalBlock"] {
+}}
+section[data-testid="stSidebar"] div[data-testid="stVerticalBlock"] {{
     gap: 0.45rem !important;
-}
+}}
 
 /* Warna teks dasar di sidebar */
 section[data-testid="stSidebar"] p,
 section[data-testid="stSidebar"] label,
-section[data-testid="stSidebar"] span {
+section[data-testid="stSidebar"] span {{
     color: #F5EBE0 !important;
     font-family: 'Plus Jakarta Sans', sans-serif !important;
-}
+}}
 
 /* Kartu Header Brand di Puncak Sidebar */
-.sidebar-brand-card {
+.sidebar-brand-card {{
     display: flex;
     align-items: center;
     gap: 11px;
@@ -141,8 +177,8 @@ section[data-testid="stSidebar"] span {
     padding: 9px 11px;
     margin-top: 2px;
     margin-bottom: 6px;
-}
-.sidebar-brand-icon {
+}}
+.sidebar-brand-icon {{
     width: 38px;
     height: 38px;
     border-radius: 10px;
@@ -152,25 +188,25 @@ section[data-testid="stSidebar"] span {
     justify-content: center;
     flex-shrink: 0;
     box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
-}
-.sidebar-brand-info {
+}}
+.sidebar-brand-info {{
     line-height: 1.2;
-}
-.sidebar-brand-name {
+}}
+.sidebar-brand-name {{
     font-size: 14.5px;
     font-weight: 800;
     color: #FDF9F4 !important;
     letter-spacing: 0.4px;
-}
-.sidebar-brand-loc {
+}}
+.sidebar-brand-loc {{
     font-size: 11px;
     font-weight: 500;
     color: #D8C2AE !important;
     margin-top: 2px;
-}
+}}
 
 /* Judul Section di Sidebar */
-.sidebar-section-label {
+.sidebar-section-label {{
     font-size: 11px;
     font-weight: 700;
     text-transform: uppercase;
@@ -183,50 +219,50 @@ section[data-testid="stSidebar"] span {
     display: flex;
     align-items: center;
     gap: 6px;
-}
+}}
 
-/* Radio Button Custom di Sidebar (Ganti titik merah default menjadi Caramel) */
-section[data-testid="stSidebar"] div[role="radiogroup"] {
+/* Radio Button Custom di Sidebar */
+section[data-testid="stSidebar"] div[role="radiogroup"] {{
     background: rgba(255, 248, 240, 0.04);
     border: 1px solid rgba(255, 248, 240, 0.1);
     border-radius: 10px;
     padding: 6px 8px;
     gap: 4px !important;
-}
-section[data-testid="stSidebar"] div[role="radiogroup"] label {
+}}
+section[data-testid="stSidebar"] div[role="radiogroup"] label {{
     padding: 3px 4px !important;
     border-radius: 6px !important;
     font-size: 12.5px !important;
     transition: background 0.15s ease;
-}
-section[data-testid="stSidebar"] div[role="radiogroup"] label:hover {
+}}
+section[data-testid="stSidebar"] div[role="radiogroup"] label:hover {{
     background: rgba(214, 125, 41, 0.18) !important;
-}
-section[data-testid="stSidebar"] div[role="radiogroup"] label[data-checked="true"] div:first-child {
+}}
+section[data-testid="stSidebar"] div[role="radiogroup"] label[data-checked="true"] div:first-child {{
     border-color: var(--caramel) !important;
     background-color: var(--caramel) !important;
-}
+}}
 
 /* Input Box: Selectbox, MultiSelect, DateInput, TextInput */
 section[data-testid="stSidebar"] .stSelectbox > div > div,
 section[data-testid="stSidebar"] .stMultiSelect > div > div,
 section[data-testid="stSidebar"] .stDateInput > div > div,
-section[data-testid="stSidebar"] .stTextInput > div > div {
+section[data-testid="stSidebar"] .stTextInput > div > div {{
     background-color: #4E2E19 !important;
     border: 1px solid #73472A !important;
     color: #FDF9F4 !important;
     border-radius: 9px !important;
     font-size: 12.5px !important;
-}
+}}
 section[data-testid="stSidebar"] .stSelectbox > div > div:hover,
 section[data-testid="stSidebar"] .stMultiSelect > div > div:hover,
 section[data-testid="stSidebar"] .stDateInput > div > div:hover,
-section[data-testid="stSidebar"] .stTextInput > div > div:hover {
+section[data-testid="stSidebar"] .stTextInput > div > div:hover {{
     border-color: var(--caramel) !important;
-}
+}}
 
-/* Tag Kategori & Kanal di MultiSelect (Ganti merah default menjadi Caramel) */
-section[data-testid="stSidebar"] span[data-baseweb="tag"] {
+/* Tag Kategori & Kanal di MultiSelect */
+section[data-testid="stSidebar"] span[data-baseweb="tag"] {{
     background-color: #B8651B !important;
     border: 1px solid #E5984B !important;
     color: #FFFFFF !important;
@@ -234,35 +270,35 @@ section[data-testid="stSidebar"] span[data-baseweb="tag"] {
     font-size: 11px !important;
     font-weight: 600 !important;
     padding: 1px 6px !important;
-}
-section[data-testid="stSidebar"] span[data-baseweb="tag"] svg {
+}}
+section[data-testid="stSidebar"] span[data-baseweb="tag"] svg {{
     fill: #FFFFFF !important;
-}
+}}
 
 /* File Uploader di Sidebar */
-section[data-testid="stSidebar"] section[data-testid="stFileUploaderDropzone"] {
+section[data-testid="stSidebar"] section[data-testid="stFileUploaderDropzone"] {{
     background-color: #4E2E19 !important;
     border: 1px dashed #9E663D !important;
     border-radius: 10px !important;
     padding: 8px !important;
-}
-section[data-testid="stSidebar"] section[data-testid="stFileUploaderDropzone"] button {
+}}
+section[data-testid="stSidebar"] section[data-testid="stFileUploaderDropzone"] button {{
     background-color: var(--caramel) !important;
     color: #FFFFFF !important;
     border: none !important;
     border-radius: 7px !important;
     font-size: 11.5px !important;
-}
+}}
 
 /* Header Brand Ringkas (Icon + Title + Subtitle sejajar dalam 1 baris) */
-.brand-inline-bar {
+.brand-inline-bar {{
     display: flex;
     align-items: center;
     gap: 10px;
     padding: 0;
     margin-bottom: 2px;
-}
-.brand-logo-sm {
+}}
+.brand-logo-sm {{
     width: 34px;
     height: 34px;
     border-radius: 50%;
@@ -272,46 +308,47 @@ section[data-testid="stSidebar"] section[data-testid="stFileUploaderDropzone"] b
     justify-content: center;
     box-shadow: 0 3px 8px rgba(74, 44, 24, 0.2);
     flex-shrink: 0;
-}
-.brand-title-sm {
+}}
+.brand-title-sm {{
     font-size: 19px;
     font-weight: 800;
     color: var(--espresso);
     letter-spacing: -0.3px;
     white-space: nowrap;
-}
-.brand-divider-dot {
+}}
+.brand-divider-dot {{
     color: #B89B84;
     font-size: 15px;
     font-weight: 700;
-}
-.brand-subtitle-inline {
+}}
+.brand-subtitle-inline {{
     font-size: 12.5px;
     font-weight: 500;
     color: var(--latte-text);
     white-space: nowrap;
-}
+}}
 
 /* Navigator Pill Capsule Tepat di Bawah Header */
-.stTabs {
+.stTabs {{
     margin-top: 2px !important;
-}
-.stTabs [data-baseweb="tab-list"] {
+}}
+.stTabs [data-baseweb="tab-list"] {{
     display: inline-flex !important;
     gap: 4px !important;
-    background-color: #EFE2D2 !important;
+    background-color: rgba(239, 226, 210, 0.92) !important;
     padding: 4px !important;
     border-radius: 50px !important;
     border: 1px solid var(--border-latte) !important;
     width: fit-content !important;
     box-shadow: inset 0 1px 2px rgba(74, 44, 24, 0.08) !important;
     margin-bottom: 4px !important;
-}
+    backdrop-filter: blur(4px);
+}}
 .stTabs [data-baseweb="tab-highlight"],
-.stTabs [data-baseweb="tab-border"] {
+.stTabs [data-baseweb="tab-border"] {{
     display: none !important;
-}
-.stTabs button[data-baseweb="tab"] {
+}}
+.stTabs button[data-baseweb="tab"] {{
     height: 30px !important;
     min-height: 30px !important;
     border-radius: 50px !important;
@@ -322,33 +359,34 @@ section[data-testid="stSidebar"] section[data-testid="stFileUploaderDropzone"] b
     background-color: transparent !important;
     border: none !important;
     transition: all 0.2s ease !important;
-}
-.stTabs button[data-baseweb="tab"]:hover {
+}}
+.stTabs button[data-baseweb="tab"]:hover {{
     color: var(--espresso) !important;
     background-color: rgba(253, 249, 244, 0.55) !important;
-}
-.stTabs button[data-baseweb="tab"][aria-selected="true"] {
+}}
+.stTabs button[data-baseweb="tab"][aria-selected="true"] {{
     background: linear-gradient(135deg, #56341D 0%, #3E2413 100%) !important;
     color: #FDF9F4 !important;
     border-radius: 50px !important;
     box-shadow: 0 2px 8px rgba(74, 44, 24, 0.22) !important;
-}
+}}
 
 /* 4 Kartu KPI Sejajar & Ringkas */
-.kpi-card {
-    background-color: var(--bg-card);
+.kpi-card {{
+    background-color: rgba(253, 249, 244, 0.94);
     border: 1px solid var(--border-latte);
     border-radius: 13px;
     padding: 8px 13px;
     display: flex;
     align-items: center;
     gap: 11px;
-    box-shadow: 0 2px 8px rgba(74, 44, 24, 0.04);
+    box-shadow: 0 2px 8px rgba(74, 44, 24, 0.05);
     height: 58px;
     box-sizing: border-box;
     overflow: hidden;
-}
-.kpi-icon-circle {
+    backdrop-filter: blur(4px);
+}}
+.kpi-icon-circle {{
     width: 36px;
     height: 36px;
     border-radius: 50%;
@@ -357,19 +395,19 @@ section[data-testid="stSidebar"] section[data-testid="stFileUploaderDropzone"] b
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-}
-.kpi-text-wrap {
+}}
+.kpi-text-wrap {{
     min-width: 0;
     flex: 1;
-}
-.kpi-label {
+}}
+.kpi-label {{
     font-size: 10.5px;
     font-weight: 600;
     color: var(--latte-text);
     margin-bottom: 1px;
     white-space: nowrap;
-}
-.kpi-value {
+}}
+.kpi-value {{
     font-size: clamp(14.5px, 1.28vw, 18px);
     font-weight: 800;
     color: var(--espresso);
@@ -377,23 +415,24 @@ section[data-testid="stSidebar"] section[data-testid="stFileUploaderDropzone"] b
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-}
-.kpi-sub {
+}}
+.kpi-sub {{
     font-size: 10px;
     color: #9A7B65;
     white-space: nowrap;
-}
+}}
 
 /* Container Kartu Grafik */
-div[data-testid="stVerticalBlockBorderWrapper"] {
-    background-color: var(--bg-card);
+div[data-testid="stVerticalBlockBorderWrapper"] {{
+    background-color: rgba(253, 249, 244, 0.94);
     border: 1px solid var(--border-latte) !important;
     border-radius: 14px !important;
     padding: 7px 12px !important;
-    box-shadow: 0 2px 8px rgba(74, 44, 24, 0.04);
-}
+    box-shadow: 0 2px 8px rgba(74, 44, 24, 0.05);
+    backdrop-filter: blur(4px);
+}}
 
-.section-card-title {
+.section-card-title {{
     font-size: 13px;
     font-weight: 700;
     color: var(--espresso);
@@ -401,21 +440,21 @@ div[data-testid="stVerticalBlockBorderWrapper"] {
     display: flex;
     align-items: center;
     gap: 6px;
-}
+}}
 
 /* Tombol Download */
-.stDownloadButton > button {
+.stDownloadButton > button {{
     background-color: var(--espresso) !important;
     color: #FDF9F4 !important;
     border-radius: 10px !important;
     border: none !important;
     font-weight: 600 !important;
     padding: 0.4rem 0.9rem !important;
-}
-.stDownloadButton > button:hover {
+}}
+.stDownloadButton > button:hover {{
     background-color: var(--caramel) !important;
     color: #FFFFFF !important;
-}
+}}
 </style>
 """,
     unsafe_allow_html=True,
