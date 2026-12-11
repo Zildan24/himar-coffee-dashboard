@@ -154,7 +154,7 @@ header[data-testid="stHeader"] [data-testid="collapsedControl"],
 }}
 
 /* ==========================================================================
-   STYLING SIDEBAR — BERSIH, KONTRAST TINGGI & BEBAS BUG KOTAK PUTIH
+   STYLING SIDEBAR — FILTER & INPUT COKLAT TUA KONTRAST TINGGI TANPA KOTAK PUTIH
    ========================================================================== */
 {st_sidebar_bg_css}
 
@@ -164,10 +164,10 @@ section[data-testid="stSidebar"] > div:first-child {{
 
 /* Posisi tombol tutup (<<) dan padding atas sidebar yang ringkas */
 section[data-testid="stSidebar"] div[data-testid="stSidebarHeader"] {{
-    padding: 0.45rem 0.65rem 0 0.65rem !important;
+    padding: 0.35rem 0.6rem 0 0.6rem !important;
     height: auto !important;
-    min-height: 1.5rem !important;
-    margin-bottom: -0.5rem !important;
+    min-height: 1.4rem !important;
+    margin-bottom: -0.4rem !important;
 }}
 section[data-testid="stSidebar"] div[data-testid="stSidebarHeader"] button svg {{
     fill: #F5E6D3 !important;
@@ -175,12 +175,12 @@ section[data-testid="stSidebar"] div[data-testid="stSidebarHeader"] button svg {
 }}
 section[data-testid="stSidebar"] div[data-testid="stSidebarUserContent"] {{
     padding-top: 0rem !important;
-    padding-left: 0.9rem !important;
-    padding-right: 0.9rem !important;
-    padding-bottom: 1.1rem !important;
+    padding-left: 0.85rem !important;
+    padding-right: 0.85rem !important;
+    padding-bottom: 0.9rem !important;
 }}
 section[data-testid="stSidebar"] div[data-testid="stVerticalBlock"] {{
-    gap: 0.48rem !important;
+    gap: 0.35rem !important;
 }}
 
 /* Lindungi font ikon bawaan Streamlit agar tidak berubah menjadi teks ligature */
@@ -201,12 +201,12 @@ section[data-testid="stSidebar"] label {{
 .sidebar-hero-brand {{
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 2px 2px 4px 2px;
+    gap: 11px;
+    padding: 2px 2px 2px 2px;
 }}
 .sidebar-hero-icon {{
-    width: 44px;
-    height: 44px;
+    width: 42px;
+    height: 42px;
     border-radius: 12px;
     background: linear-gradient(145deg, #B87236 0%, #7C471D 100%);
     border: 1px solid rgba(245, 214, 180, 0.35);
@@ -217,14 +217,14 @@ section[data-testid="stSidebar"] label {{
     box-shadow: 0 4px 12px rgba(20, 10, 4, 0.32);
 }}
 .sidebar-hero-title {{
-    font-size: 16px;
+    font-size: 15.5px;
     font-weight: 800;
     color: #FFF9F2 !important;
     letter-spacing: 0.4px;
     line-height: 1.15;
 }}
 .sidebar-hero-sub {{
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 500;
     color: #E3CEB9 !important;
     margin-top: 2px;
@@ -235,7 +235,7 @@ section[data-testid="stSidebar"] label {{
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 4px 0;
+    padding: 2px 0;
     margin: 2px 0;
 }}
 .bean-divider::before,
@@ -246,12 +246,12 @@ section[data-testid="stSidebar"] label {{
     background: rgba(235, 198, 160, 0.25);
 }}
 
-/* 3. Kartu Section di Sidebar (Menggunakan st.container(border=True)) */
+/* 3. Kartu Section di Sidebar */
 section[data-testid="stSidebar"] div[data-testid="stVerticalBlockBorderWrapper"] {{
-    background: rgba(38, 19, 8, 0.65) !important;
+    background: rgba(38, 19, 8, 0.68) !important;
     border: 1px solid rgba(235, 198, 160, 0.28) !important;
     border-radius: 14px !important;
-    padding: 10px 12px 12px 12px !important;
+    padding: 9px 11px 11px 11px !important;
     box-shadow: 0 4px 14px rgba(15, 7, 2, 0.28) !important;
     backdrop-filter: blur(4px);
 }}
@@ -260,7 +260,7 @@ section[data-testid="stSidebar"] div[data-testid="stVerticalBlockBorderWrapper"]
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-bottom: 7px;
+    padding-bottom: 6px;
     margin-bottom: 4px;
     border-bottom: 1px solid rgba(235, 198, 160, 0.16);
 }}
@@ -268,7 +268,7 @@ section[data-testid="stSidebar"] div[data-testid="stVerticalBlockBorderWrapper"]
     display: flex;
     align-items: center;
     gap: 7px;
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.6px;
@@ -281,17 +281,17 @@ section[data-testid="stSidebar"] div[role="radiogroup"] {{
     background: transparent !important;
     border: none !important;
     padding: 0 !important;
-    gap: 7px !important;
+    gap: 5px !important;
 }}
 section[data-testid="stSidebar"] div[role="radiogroup"] label {{
-    padding: 3px 2px !important;
+    padding: 2px 2px !important;
     border-radius: 7px !important;
-    font-size: 12.5px !important;
-    line-height: 1.35 !important;
+    font-size: 12px !important;
+    line-height: 1.3 !important;
     align-items: flex-start !important;
 }}
 section[data-testid="stSidebar"] div[role="radiogroup"] label p {{
-    font-size: 12.5px !important;
+    font-size: 12px !important;
     color: #F8EDE0 !important;
 }}
 section[data-testid="stSidebar"] div[role="radiogroup"] label:hover {{
@@ -302,24 +302,25 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label[data-checked="true
     background-color: #D67D29 !important;
 }}
 
-/* 5. Label Field dengan Ikon Krem di Kiri */
+/* 5. Label Field dengan Ikon Krem di Kiri (Diberi jarak bawah agar tidak bertabrakan) */
 .field-icon-label {{
     display: flex;
     align-items: center;
-    gap: 7px;
-    font-size: 12px;
+    gap: 6px;
+    font-size: 11.5px;
     font-weight: 600;
     color: #F5E6D3 !important;
     margin-top: 6px;
-    margin-bottom: 2px;
+    margin-bottom: 4px;
+    line-height: 1.2;
 }}
 
-/* 6. File Uploader (Unggah File Penjualan — Bersih & Rapi) */
+/* 6. File Uploader (Unggah File Penjualan) */
 section[data-testid="stSidebar"] section[data-testid="stFileUploaderDropzone"] {{
     background-color: rgba(42, 22, 10, 0.68) !important;
     border: 1.5px dashed rgba(235, 198, 160, 0.38) !important;
     border-radius: 12px !important;
-    padding: 12px 10px !important;
+    padding: 10px 8px !important;
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
@@ -335,8 +336,8 @@ section[data-testid="stSidebar"] section[data-testid="stFileUploaderDropzone"] b
     font-weight: 700 !important;
     border: none !important;
     border-radius: 9px !important;
-    padding: 6px 18px !important;
-    font-size: 12px !important;
+    padding: 5px 16px !important;
+    font-size: 11.5px !important;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28) !important;
 }}
 section[data-testid="stSidebar"] section[data-testid="stFileUploaderDropzone"] button:hover {{
@@ -348,65 +349,101 @@ section[data-testid="stSidebar"] section[data-testid="stFileUploaderDropzone"] b
 section[data-testid="stSidebar"] section[data-testid="stFileUploaderDropzone"]::after {{
     content: "Maks. 200MB • Format XLSX atau CSV";
     display: block;
-    font-size: 10px;
+    font-size: 9.5px;
     font-style: italic;
     color: #D6BEA6;
-    margin-top: 6px;
+    margin-top: 5px;
 }}
 
-/* 7. Input Box: Selectbox, MultiSelect, DateInput, TextInput (Kunci Background Coklat Tua) */
-section[data-testid="stSidebar"] [data-baseweb="select"] > div,
-section[data-testid="stSidebar"] [data-baseweb="select"] > div > div,
-section[data-testid="stSidebar"] [data-baseweb="input"],
-section[data-testid="stSidebar"] [data-baseweb="base-input"] {{
-    background-color: #4A2B17 !important;
-    border-color: rgba(235, 198, 160, 0.34) !important;
+/* 7. KUNCI PAKSA SEMUA LAPISAN INPUT FILTER AGAR BERWARNA COKLAT TUA (#432513) */
+section[data-testid="stSidebar"] [data-testid="stSelectbox"] > div,
+section[data-testid="stSidebar"] [data-testid="stMultiSelect"] > div,
+section[data-testid="stSidebar"] [data-testid="stDateInput"] > div,
+section[data-testid="stSidebar"] [data-testid="stTextInput"] > div,
+section[data-testid="stSidebar"] div[data-baseweb="select"],
+section[data-testid="stSidebar"] div[data-baseweb="select"] > div,
+section[data-testid="stSidebar"] div[data-baseweb="select"] > div > div,
+section[data-testid="stSidebar"] div[data-baseweb="input"],
+section[data-testid="stSidebar"] div[data-baseweb="base-input"] {{
+    background-color: #432513 !important;
+    background: #432513 !important;
     color: #FFF7EE !important;
 }}
-section[data-testid="stSidebar"] [data-baseweb="select"] > div,
-section[data-testid="stSidebar"] [data-baseweb="input"] {{
+
+/* Bingkai luar input filter yang rapi */
+section[data-testid="stSidebar"] div[data-baseweb="select"] > div,
+section[data-testid="stSidebar"] div[data-baseweb="input"] {{
     border: 1px solid rgba(235, 198, 160, 0.34) !important;
     border-radius: 9px !important;
+    min-height: 34px !important;
 }}
-section[data-testid="stSidebar"] [data-baseweb="select"] > div:hover,
-section[data-testid="stSidebar"] [data-baseweb="input"]:hover {{
+section[data-testid="stSidebar"] div[data-baseweb="select"] > div:hover,
+section[data-testid="stSidebar"] div[data-baseweb="input"]:hover {{
     border-color: #E5984B !important;
 }}
 
-/* Teks di dalam Selectbox, DateInput & TextInput agar terang dan terbaca jelas */
-section[data-testid="stSidebar"] [data-baseweb="select"] span,
-section[data-testid="stSidebar"] [data-baseweb="select"] div,
-section[data-testid="stSidebar"] [data-baseweb="input"] input,
-section[data-testid="stSidebar"] [data-baseweb="base-input"] input {{
+/* Ukuran font teks input diperkecil sedikit agar tanggal & cakupan data muat utuh */
+section[data-testid="stSidebar"] div[data-baseweb="select"] span,
+section[data-testid="stSidebar"] div[data-baseweb="select"] div,
+section[data-testid="stSidebar"] div[data-baseweb="input"] input,
+section[data-testid="stSidebar"] div[data-baseweb="base-input"] input {{
     background-color: transparent !important;
     color: #FFF7EE !important;
     -webkit-text-fill-color: #FFF7EE !important;
-    font-size: 12px !important;
+    font-size: 11.2px !important;
     font-weight: 500 !important;
-}}
-section[data-testid="stSidebar"] .stSelectbox svg,
-section[data-testid="stSidebar"] .stMultiSelect svg,
-section[data-testid="stSidebar"] .stDateInput svg {{
-    fill: #E5C4A1 !important;
-    color: #E5C4A1 !important;
+    padding-top: 2px !important;
+    padding-bottom: 2px !important;
 }}
 
-/* 8. Tag Pill Kategori & Kanal (Coklat Tua Berbingkai Krem Sesuai Referensi) */
-section[data-testid="stSidebar"] span[data-baseweb="tag"] {{
-    background-color: #5C361E !important;
-    border: 1px solid rgba(235, 198, 160, 0.42) !important;
+/* Ikon panah & kalender di dalam input */
+section[data-testid="stSidebar"] [data-testid="stSelectbox"] svg,
+section[data-testid="stSidebar"] [data-testid="stMultiSelect"] svg,
+section[data-testid="stSidebar"] [data-testid="stDateInput"] svg {{
+    fill: #E5C4A1 !important;
+    color: #E5C4A1 !important;
+    width: 15px !important;
+    height: 15px !important;
+}}
+
+/* 8. Kotak MultiSelect Compact & Tag Pill Coklat Caramel (Hapus Merah Bawaan!) */
+section[data-testid="stSidebar"] [data-testid="stMultiSelect"] div[data-baseweb="select"] > div {{
+    max-height: 68px !important;
+    overflow-y: auto !important;
+    padding: 3px 6px !important;
+    align-items: center !important;
+}}
+/* Scrollbar tipis untuk kotak multiselect */
+section[data-testid="stSidebar"] [data-testid="stMultiSelect"] div[data-baseweb="select"] > div::-webkit-scrollbar {{
+    width: 4px;
+}}
+section[data-testid="stSidebar"] [data-testid="stMultiSelect"] div[data-baseweb="select"] > div::-webkit-scrollbar-thumb {{
+    background: rgba(229, 152, 75, 0.5);
+    border-radius: 4px;
+}}
+
+/* Override total warna merah pada tag multiselect */
+section[data-testid="stSidebar"] span[data-baseweb="tag"],
+section[data-testid="stSidebar"] [data-testid="stMultiSelect"] span[data-baseweb="tag"] {{
+    background-color: #633B22 !important;
+    background: #633B22 !important;
+    border: 1px solid rgba(235, 198, 160, 0.45) !important;
     color: #FFF7EE !important;
-    border-radius: 7px !important;
-    font-size: 11px !important;
+    border-radius: 6px !important;
+    font-size: 10px !important;
     font-weight: 600 !important;
-    padding: 2px 7px !important;
-    margin: 2px !important;
+    height: 21px !important;
+    padding: 0 6px !important;
+    margin: 1.5px !important;
 }}
 section[data-testid="stSidebar"] span[data-baseweb="tag"] span {{
     color: #FFF7EE !important;
+    font-size: 10px !important;
 }}
 section[data-testid="stSidebar"] span[data-baseweb="tag"] svg {{
     fill: #E5C4A1 !important;
+    width: 11px !important;
+    height: 11px !important;
 }}
 
 /* ==========================================================================
@@ -597,13 +634,13 @@ SVG_CHEVRON_UP = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" st
 
 SVG_UPLOAD_CLOUD = '<svg width="15" height="15" viewBox="0 0 24 24" fill="#E5C4A1"><path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/></svg>'
 
-SVG_CAL_MINI = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E5C4A1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>'
+SVG_CAL_MINI = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#E5C4A1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>'
 
-SVG_CLOCK_MINI = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E5C4A1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>'
+SVG_CLOCK_MINI = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#E5C4A1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>'
 
-SVG_GRID_MINI = '<svg width="14" height="14" viewBox="0 0 24 24" fill="#E5C4A1"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>'
+SVG_GRID_MINI = '<svg width="13" height="13" viewBox="0 0 24 24" fill="#E5C4A1"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>'
 
-SVG_STORE_MINI = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E5C4A1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>'
+SVG_STORE_MINI = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#E5C4A1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>'
 
 SVG_KPI_CUP = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4A2C18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/></svg>'
 
