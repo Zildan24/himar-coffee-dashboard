@@ -16,7 +16,7 @@ st.set_page_config(
 )
 
 # ==============================================================================
-# CUSTOM CSS — HEADER DI ATAS, NAVBAR DI BAWAH, TOMBOL SIDEBAR AKTIF & ZERO-SCROLL
+# CUSTOM CSS — HEADER DI ATAS, NAVBAR DI BAWAH, SIDEBAR ESPRESSO & ZERO-SCROLL
 # ==============================================================================
 st.markdown(
     """
@@ -28,8 +28,9 @@ st.markdown(
     --bg-card: #FDF9F4;
     --bg-icon: #EFE2D2;
     --espresso: #4A2C18;
-    --espresso-dark: #361F10;
+    --espresso-dark: #2E190C;
     --caramel: #D67D29;
+    --caramel-soft: #E5984B;
     --latte-text: #7A5C48;
     --border-latte: #E5D5C3;
 }
@@ -90,31 +91,167 @@ header[data-testid="stHeader"] [data-testid="collapsedControl"],
     max-width: 100% !important;
 }
 
-/* Jarak vertikal seimbang antar elemen */
-div[data-testid="stVerticalBlock"] > div {
+/* Jarak vertikal seimbang antar elemen di halaman utama */
+.main div[data-testid="stVerticalBlock"] > div {
     gap: 0.38rem !important;
 }
 
-/* Sidebar tema Espresso Dark Brown */
+/* ==========================================================================
+   STYLING SIDEBAR — TEMA ESPRESSO DARK BROWN & COMPACT TOP HEADER
+   ========================================================================== */
 section[data-testid="stSidebar"] {
-    background-color: var(--espresso);
-    border-right: 1px solid #3A2111;
+    background: linear-gradient(180deg, #3D2312 0%, #2A160A 100%) !important;
+    border-right: 1px solid #59351E !important;
+    box-shadow: 4px 0 18px rgba(32, 16, 6, 0.25) !important;
 }
-section[data-testid="stSidebar"] * {
-    color: #F7EFE6 !important;
+
+/* Hilangkan ruang kosong berlebih di atas logo sidebar */
+section[data-testid="stSidebar"] div[data-testid="stSidebarHeader"] {
+    padding: 0.45rem 0.75rem 0 0.75rem !important;
+    height: auto !important;
+    min-height: 2rem !important;
+    margin-bottom: -0.75rem !important;
 }
+section[data-testid="stSidebar"] div[data-testid="stSidebarUserContent"] {
+    padding-top: 0rem !important;
+    padding-left: 0.95rem !important;
+    padding-right: 0.95rem !important;
+    padding-bottom: 1rem !important;
+}
+section[data-testid="stSidebar"] div[data-testid="stVerticalBlock"] {
+    gap: 0.45rem !important;
+}
+
+/* Warna teks dasar di sidebar */
+section[data-testid="stSidebar"] p,
+section[data-testid="stSidebar"] label,
+section[data-testid="stSidebar"] span {
+    color: #F5EBE0 !important;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+
+/* Kartu Header Brand di Puncak Sidebar */
+.sidebar-brand-card {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    background: rgba(255, 248, 240, 0.06);
+    border: 1px solid rgba(229, 152, 75, 0.28);
+    border-radius: 12px;
+    padding: 9px 11px;
+    margin-top: 2px;
+    margin-bottom: 6px;
+}
+.sidebar-brand-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #D67D29 0%, #A85B16 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+}
+.sidebar-brand-info {
+    line-height: 1.2;
+}
+.sidebar-brand-name {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #FDF9F4 !important;
+    letter-spacing: 0.4px;
+}
+.sidebar-brand-loc {
+    font-size: 11px;
+    font-weight: 500;
+    color: #D8C2AE !important;
+    margin-top: 2px;
+}
+
+/* Judul Section di Sidebar */
+.sidebar-section-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #E5984B !important;
+    border-bottom: 1px solid rgba(255, 248, 240, 0.12);
+    padding-bottom: 4px;
+    margin-top: 6px;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Radio Button Custom di Sidebar (Ganti titik merah default menjadi Caramel) */
+section[data-testid="stSidebar"] div[role="radiogroup"] {
+    background: rgba(255, 248, 240, 0.04);
+    border: 1px solid rgba(255, 248, 240, 0.1);
+    border-radius: 10px;
+    padding: 6px 8px;
+    gap: 4px !important;
+}
+section[data-testid="stSidebar"] div[role="radiogroup"] label {
+    padding: 3px 4px !important;
+    border-radius: 6px !important;
+    font-size: 12.5px !important;
+    transition: background 0.15s ease;
+}
+section[data-testid="stSidebar"] div[role="radiogroup"] label:hover {
+    background: rgba(214, 125, 41, 0.18) !important;
+}
+section[data-testid="stSidebar"] div[role="radiogroup"] label[data-checked="true"] div:first-child {
+    border-color: var(--caramel) !important;
+    background-color: var(--caramel) !important;
+}
+
+/* Input Box: Selectbox, MultiSelect, DateInput, TextInput */
 section[data-testid="stSidebar"] .stSelectbox > div > div,
 section[data-testid="stSidebar"] .stMultiSelect > div > div,
 section[data-testid="stSidebar"] .stDateInput > div > div,
 section[data-testid="stSidebar"] .stTextInput > div > div {
-    background-color: #5C3820 !important;
-    border: 1px solid #7A4E30 !important;
+    background-color: #4E2E19 !important;
+    border: 1px solid #73472A !important;
     color: #FDF9F4 !important;
-    border-radius: 10px !important;
+    border-radius: 9px !important;
+    font-size: 12.5px !important;
 }
+section[data-testid="stSidebar"] .stSelectbox > div > div:hover,
+section[data-testid="stSidebar"] .stMultiSelect > div > div:hover,
+section[data-testid="stSidebar"] .stDateInput > div > div:hover,
+section[data-testid="stSidebar"] .stTextInput > div > div:hover {
+    border-color: var(--caramel) !important;
+}
+
+/* Tag Kategori & Kanal di MultiSelect (Ganti merah default menjadi Caramel) */
 section[data-testid="stSidebar"] span[data-baseweb="tag"] {
+    background-color: #B8651B !important;
+    border: 1px solid #E5984B !important;
+    color: #FFFFFF !important;
+    border-radius: 6px !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    padding: 1px 6px !important;
+}
+section[data-testid="stSidebar"] span[data-baseweb="tag"] svg {
+    fill: #FFFFFF !important;
+}
+
+/* File Uploader di Sidebar */
+section[data-testid="stSidebar"] section[data-testid="stFileUploaderDropzone"] {
+    background-color: #4E2E19 !important;
+    border: 1px dashed #9E663D !important;
+    border-radius: 10px !important;
+    padding: 8px !important;
+}
+section[data-testid="stSidebar"] section[data-testid="stFileUploaderDropzone"] button {
     background-color: var(--caramel) !important;
     color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 7px !important;
+    font-size: 11.5px !important;
 }
 
 /* Header Brand Ringkas (Icon + Title + Subtitle sejajar dalam 1 baris) */
@@ -286,7 +423,7 @@ div[data-testid="stVerticalBlockBorderWrapper"] {
 
 
 # ==============================================================================
-# IKON SVG RINGKAS UNTUK HEADER & KARTU KPI
+# IKON SVG RINGKAS UNTUK HEADER, SIDEBAR & KARTU KPI
 # ==============================================================================
 SVG_LOGO_CUP = """
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FDF9F4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -407,17 +544,22 @@ def train_demand_model(df: pd.DataFrame):
 # SIDEBAR: PEMBARUAN DATA & FILTER ANALISIS BISNIS
 # ==============================================================================
 st.sidebar.markdown(
-    """
-    <div style="text-align:center; padding: 8px 0 14px 0; border-bottom: 1px solid rgba(255,255,255,0.15); margin-bottom: 14px;">
-        <div style="font-size: 30px; margin-bottom: 2px;">☕</div>
-        <div style="font-size: 16px; font-weight: 800; letter-spacing: 0.3px;">HIMAR COFFEE</div>
-        <div style="font-size: 11px; opacity: 0.8;">Garut • Coffee & Community</div>
+    f"""
+    <div class="sidebar-brand-card">
+        <div class="sidebar-brand-icon">{SVG_LOGO_CUP}</div>
+        <div class="sidebar-brand-info">
+            <div class="sidebar-brand-name">HIMAR COFFEE</div>
+            <div class="sidebar-brand-loc">Garut • Coffee &amp; Community</div>
+        </div>
     </div>
     """,
     unsafe_allow_html=True,
 )
 
-st.sidebar.subheader("📂 Sumber Data Penjualan")
+st.sidebar.markdown(
+    '<div class="sidebar-section-label">📂 Sumber Data Penjualan</div>',
+    unsafe_allow_html=True,
+)
 data_source_mode = st.sidebar.radio(
     "Pilih Sumber Data:",
     [
@@ -425,6 +567,7 @@ data_source_mode = st.sidebar.radio(
         "Unggah Laporan POS Baru (.xlsx / .csv)",
         "Koneksi Google Sheets / URL CSV",
     ],
+    label_visibility="collapsed",
 )
 
 bundle = {}
@@ -459,16 +602,19 @@ else:
 
 df_trx = preprocess_transactions(bundle["Transaksi"])
 
-st.sidebar.subheader("🎛️ Filter Tampilan")
+st.sidebar.markdown(
+    '<div class="sidebar-section-label">🎛️ Filter Tampilan</div>',
+    unsafe_allow_html=True,
+)
 cakupan_data = st.sidebar.selectbox(
     "Cakupan Data:",
     [
-        "Semua Data Penjualan (Juli–Desember 2026)",
-        "Hanya Data Kasir POS Riil (Oktober 2026)",
+        "Semua Data (Juli–Desember 2026)",
+        "Data Kasir POS Riil (Oktober 2026)",
     ],
 )
 
-if cakupan_data == "Hanya Data Kasir POS Riil (Oktober 2026)" and (
+if cakupan_data == "Data Kasir POS Riil (Oktober 2026)" and (
     "DATA_RIIL_POS" in df_trx["Label_Data"].values
 ):
     df_scope = df_trx[df_trx["Label_Data"] == "DATA_RIIL_POS"].copy()
