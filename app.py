@@ -153,286 +153,132 @@ header[data-testid="stHeader"] [data-testid="collapsedControl"],
     gap: 0.38rem !important;
 }}
 
-/* ==========================================================================
-   STYLING SIDEBAR — RAPI, RINGKAS, TANPA KOTAK PUTIH & TANPA TUMPANG TINDIH
-   ========================================================================== */
+/* =====================================================================
+   SIDEBAR HIMAR COFFEE — LAYOUT STABIL, TANPA OVERLAP
+   ===================================================================== */
 {st_sidebar_bg_css}
-
-section[data-testid="stSidebar"] > div:first-child {{
-    background: transparent !important;
-}}
-
-/* Posisi tombol tutup (<<) dan padding atas sidebar */
+section[data-testid="stSidebar"] > div:first-child {{ background: transparent !important; }}
 section[data-testid="stSidebar"] div[data-testid="stSidebarHeader"] {{
-    padding: 0.35rem 0.6rem 0 0.6rem !important;
+    padding: .45rem .7rem .2rem .7rem !important;
+    min-height: 2rem !important;
     height: auto !important;
-    min-height: 1.4rem !important;
-    margin-bottom: -0.35rem !important;
+    margin: 0 !important;
 }}
 section[data-testid="stSidebar"] div[data-testid="stSidebarHeader"] button svg {{
-    fill: #F5E6D3 !important;
-    color: #F5E6D3 !important;
+    color: #F5E6D3 !important; fill: #F5E6D3 !important;
 }}
 section[data-testid="stSidebar"] div[data-testid="stSidebarUserContent"] {{
-    padding-top: 0rem !important;
-    padding-left: 0.85rem !important;
-    padding-right: 0.85rem !important;
-    padding-bottom: 0.9rem !important;
+    padding: .45rem .85rem 1.2rem .85rem !important;
 }}
-
-/* Jarak antar elemen di dalam sidebar agar label tidak pernah tertutup input */
+/* Jangan paksa tinggi atau margin global pada widget Streamlit. */
 section[data-testid="stSidebar"] div[data-testid="stVerticalBlock"] {{
-    gap: 0.42rem !important;
+    gap: .65rem !important;
 }}
 section[data-testid="stSidebar"] .stElementContainer,
 section[data-testid="stSidebar"] div[data-testid="element-container"] {{
-    margin-top: 0 !important;
-    margin-bottom: 0 !important;
+    margin: 0 !important;
+    min-width: 0 !important;
 }}
-
-/* Lindungi font ikon bawaan Streamlit agar tidak berubah menjadi teks ligature */
-section[data-testid="stSidebar"] [data-testid="stIconMaterial"],
-section[data-testid="stSidebar"] .material-symbols-rounded,
-section[data-testid="stSidebar"] .material-icons {{
-    font-family: 'Material Symbols Rounded', 'Material Icons', sans-serif !important;
-}}
-
-/* Warna teks dasar di sidebar */
 section[data-testid="stSidebar"] p,
 section[data-testid="stSidebar"] label {{
     color: #F8EDE0 !important;
     font-family: 'Plus Jakarta Sans', sans-serif !important;
 }}
-
-/* 1. Header Brand Sidebar */
-.sidebar-hero-brand {{
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    padding: 2px 2px 2px 2px;
+section[data-testid="stSidebar"] [data-testid="stIconMaterial"],
+section[data-testid="stSidebar"] .material-symbols-rounded,
+section[data-testid="stSidebar"] .material-icons {{
+    font-family: 'Material Symbols Rounded', 'Material Icons', sans-serif !important;
 }}
+.sidebar-hero-brand {{ display:flex; align-items:center; gap:12px; padding:5px 3px 8px; }}
 .sidebar-hero-icon {{
-    width: 42px;
-    height: 42px;
-    border-radius: 12px;
-    background: linear-gradient(145deg, #B87236 0%, #7C471D 100%);
-    border: 1px solid rgba(245, 214, 180, 0.35);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    box-shadow: 0 4px 12px rgba(20, 10, 4, 0.32);
+    width:48px; height:48px; border-radius:14px;
+    background:linear-gradient(145deg,#C78343,#75421F);
+    border:1px solid rgba(245,214,180,.42); display:flex;
+    align-items:center; justify-content:center; flex-shrink:0;
+    box-shadow:0 5px 14px rgba(20,10,4,.28);
 }}
-.sidebar-hero-title {{
-    font-size: 15.5px;
-    font-weight: 800;
-    color: #FFF9F2 !important;
-    letter-spacing: 0.4px;
-    line-height: 1.15;
-}}
-.sidebar-hero-sub {{
-    font-size: 10.5px;
-    font-weight: 500;
-    color: #E3CEB9 !important;
-    margin-top: 2px;
-}}
-
-/* 2. Pembatas Garis dengan Ikon Biji Kopi di Tengah */
-.bean-divider {{
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 3px 0;
-    margin: 1px 0;
-}}
-.bean-divider::before,
-.bean-divider::after {{
-    content: "";
-    flex: 1;
-    height: 1px;
-    background: rgba(235, 198, 160, 0.25);
-}}
-
-/* 3. Kartu Section di Sidebar */
+.sidebar-hero-title {{ font-size:16px; font-weight:800; color:#FFF9F2 !important; letter-spacing:.45px; line-height:1.25; }}
+.sidebar-hero-sub {{ font-size:11px; color:#E3CEB9 !important; margin-top:4px; }}
+.bean-divider {{ display:flex; align-items:center; gap:10px; padding:2px 0; margin:1px 0; }}
+.bean-divider::before,.bean-divider::after {{ content:""; flex:1; height:1px; background:rgba(235,198,160,.28); }}
+/* Card khusus sidebar saja. Tidak menyentuh container pada halaman utama. */
 section[data-testid="stSidebar"] div[data-testid="stVerticalBlockBorderWrapper"] {{
-    background: rgba(38, 19, 8, 0.68) !important;
-    border: 1px solid rgba(235, 198, 160, 0.28) !important;
-    border-radius: 14px !important;
-    padding: 10px 12px 12px 12px !important;
-    box-shadow: 0 4px 14px rgba(15, 7, 2, 0.28) !important;
-    backdrop-filter: blur(4px);
+    background:rgba(43,23,12,.76) !important;
+    border:1px solid rgba(235,198,160,.32) !important;
+    border-radius:15px !important;
+    padding:13px 13px 14px !important;
+    box-shadow:0 5px 16px rgba(15,7,2,.20) !important;
+    backdrop-filter:blur(5px);
 }}
-
-.sb-card-header {{
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-bottom: 6px;
-    margin-bottom: 2px;
-    border-bottom: 1px solid rgba(235, 198, 160, 0.16);
+.sb-card-header {{ display:flex; align-items:center; justify-content:space-between; gap:8px; padding-bottom:9px; margin-bottom:7px; border-bottom:1px solid rgba(235,198,160,.20); }}
+.sb-card-title {{ display:flex; align-items:center; gap:8px; font-size:11px; font-weight:800; letter-spacing:.65px; color:#F7E8D6 !important; }}
+.field-icon-label {{
+    display:flex; align-items:center; gap:7px; font-size:12px;
+    font-weight:700; color:#F5E6D3 !important;
+    margin:5px 0 3px; line-height:1.4;
 }}
-.sb-card-title {{
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    font-size: 10.5px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.6px;
-    color: #F7E8D6 !important;
-    white-space: nowrap;
-}}
-
-/* 4. Radio Button Custom di dalam Kartu Sumber Data */
+/* Radio: biarkan tinggi mengikuti teks yang membungkus. */
 section[data-testid="stSidebar"] div[role="radiogroup"] {{
-    background: transparent !important;
-    border: none !important;
-    padding: 0 !important;
-    gap: 6px !important;
+    display:flex; flex-direction:column; gap:8px !important;
+    padding:2px 0 !important; background:transparent !important;
 }}
 section[data-testid="stSidebar"] div[role="radiogroup"] label {{
-    padding: 2px 2px !important;
-    border-radius: 7px !important;
-    font-size: 12px !important;
-    line-height: 1.3 !important;
-    align-items: flex-start !important;
+    display:flex !important; align-items:flex-start !important;
+    gap:9px !important; padding:5px 7px !important;
+    border-radius:9px !important; line-height:1.4 !important;
+    white-space:normal !important;
 }}
 section[data-testid="stSidebar"] div[role="radiogroup"] label p {{
-    font-size: 12px !important;
-    color: #F8EDE0 !important;
+    font-size:12px !important; line-height:1.4 !important;
+    white-space:normal !important; margin:0 !important;
 }}
-section[data-testid="stSidebar"] div[role="radiogroup"] label:hover {{
-    background: rgba(214, 125, 41, 0.16) !important;
-}}
-section[data-testid="stSidebar"] div[role="radiogroup"] label[data-checked="true"] div:first-child {{
-    border-color: #E5984B !important;
-    background-color: #D67D29 !important;
-}}
-
-/* 5. Label Field dengan Ikon Krem di Kiri (Jarak jelas di atas setiap input) */
-.field-icon-label {{
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 11.5px;
-    font-weight: 600;
-    color: #F5E6D3 !important;
-    margin-top: 4px;
-    margin-bottom: 2px;
-    padding-bottom: 1px;
-    line-height: 1.25;
-}}
-
-/* 6. File Uploader (Unggah File Penjualan) */
-section[data-testid="stSidebar"] section[data-testid="stFileUploaderDropzone"] {{
-    background-color: rgba(42, 22, 10, 0.68) !important;
-    border: 1.5px dashed rgba(235, 198, 160, 0.38) !important;
-    border-radius: 12px !important;
-    padding: 10px 8px !important;
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: center !important;
-    text-align: center !important;
-}}
-section[data-testid="stSidebar"] section[data-testid="stFileUploaderDropzone"] > div {{
-    display: none !important;
-}}
-section[data-testid="stSidebar"] section[data-testid="stFileUploaderDropzone"] button {{
-    background: linear-gradient(180deg, #E4C09A 0%, #CFA274 100%) !important;
-    color: #2A1508 !important;
-    font-weight: 700 !important;
-    border: none !important;
-    border-radius: 9px !important;
-    padding: 5px 16px !important;
-    font-size: 11.5px !important;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28) !important;
-}}
-section[data-testid="stSidebar"] section[data-testid="stFileUploaderDropzone"] button:hover {{
-    background: #F2D3AF !important;
-}}
-section[data-testid="stSidebar"] section[data-testid="stFileUploaderDropzone"] button span[data-testid="stIconMaterial"] {{
-    display: none !important;
-}}
-section[data-testid="stSidebar"] section[data-testid="stFileUploaderDropzone"]::after {{
-    content: "Maks. 200MB • Format XLSX atau CSV";
-    display: block;
-    font-size: 9.5px;
-    font-style: italic;
-    color: #D6BEA6;
-    margin-top: 5px;
-}}
-
-/* 7. INPUT FILTER RAMPING & SERAGAM COKLAT TUA (TIDAK MENUTUPI LABEL) */
+section[data-testid="stSidebar"] div[role="radiogroup"] label:hover {{ background:rgba(214,125,41,.14) !important; }}
+section[data-testid="stSidebar"] div[role="radiogroup"] label[data-checked="true"] {{ background:rgba(214,125,41,.12) !important; }}
+/* Input dan select: tinggi minimum, bukan height tetap yang memotong konten. */
 section[data-testid="stSidebar"] div[data-baseweb="select"] > div,
-section[data-testid="stSidebar"] div[data-baseweb="input"],
-section[data-testid="stSidebar"] div[data-baseweb="base-input"],
+section[data-testid="stSidebar"] div[data-baseweb="input"] > div,
+section[data-testid="stSidebar"] div[data-baseweb="base-input"] > div,
 section[data-testid="stSidebar"] [data-testid="stPopover"] > button {{
-    background-color: #462714 !important;
-    background: #462714 !important;
-    border: 1px solid rgba(235, 198, 160, 0.36) !important;
-    border-radius: 8px !important;
-    min-height: 32px !important;
-    height: 32px !important;
-    padding: 0 10px !important;
-    color: #FFF7EE !important;
-    box-shadow: none !important;
+    min-height:42px !important; height:auto !important;
+    background:#F7EFE6 !important; border:1px solid #D9B995 !important;
+    border-radius:10px !important; box-shadow:none !important;
 }}
-
-section[data-testid="stSidebar"] div[data-baseweb="select"] > div:hover,
-section[data-testid="stSidebar"] div[data-baseweb="input"]:hover,
-section[data-testid="stSidebar"] [data-testid="stPopover"] > button:hover {{
-    border-color: #E5984B !important;
-    background-color: #542F18 !important;
-}}
-
-/* Teks di dalam Selectbox, DateInput & Popover Button agar muat 1 baris utuh */
 section[data-testid="stSidebar"] div[data-baseweb="select"] span,
-section[data-testid="stSidebar"] div[data-baseweb="select"] div,
 section[data-testid="stSidebar"] div[data-baseweb="input"] input,
 section[data-testid="stSidebar"] div[data-baseweb="base-input"] input,
 section[data-testid="stSidebar"] [data-testid="stPopover"] > button p {{
-    background-color: transparent !important;
-    color: #FFF7EE !important;
-    -webkit-text-fill-color: #FFF7EE !important;
-    font-size: 11px !important;
-    font-weight: 500 !important;
-    line-height: 1.2 !important;
+    color:#432716 !important; -webkit-text-fill-color:#432716 !important;
+    font-size:12px !important; line-height:1.35 !important;
 }}
-
-/* Rata kiri isi tombol Popover Filter Kategori & Kanal */
 section[data-testid="stSidebar"] [data-testid="stPopover"] > button {{
-    width: 100% !important;
-    justify-content: space-between !important;
+    width:100% !important; padding:7px 11px !important;
 }}
 section[data-testid="stSidebar"] [data-testid="stPopover"] > button > div {{
-    width: 100% !important;
-    display: flex !important;
-    justify-content: space-between !important;
-    align-items: center !important;
+    width:100% !important; display:flex !important;
+    justify-content:space-between !important; align-items:center !important;
 }}
-
-/* Ikon panah & kalender di dalam input */
 section[data-testid="stSidebar"] [data-testid="stSelectbox"] svg,
 section[data-testid="stSidebar"] [data-testid="stDateInput"] svg,
-section[data-testid="stSidebar"] [data-testid="stPopover"] svg {{
-    fill: #E5C4A1 !important;
-    color: #E5C4A1 !important;
-    width: 14px !important;
-    height: 14px !important;
+section[data-testid="stSidebar"] [data-testid="stPopover"] svg {{ color:#87552F !important; fill:#87552F !important; }}
+/* Uploader: jangan menyembunyikan child container Streamlit. */
+section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] {{
+    background:rgba(42,22,10,.55) !important;
+    border:1.5px dashed rgba(235,198,160,.48) !important;
+    border-radius:12px !important; padding:12px !important;
+    min-height:104px !important;
 }}
-
-/* Styling Popover Dropdown Checklist Kategori & Kanal */
-div[data-testid="stPopoverBody"] {{
-    background-color: #3B2010 !important;
-    border: 1px solid rgba(235, 198, 160, 0.38) !important;
-    border-radius: 12px !important;
-    padding: 10px 12px !important;
+section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] button {{
+    background:linear-gradient(180deg,#E4B477,#C98237) !important;
+    color:#2A1508 !important; border:0 !important;
+    border-radius:9px !important; font-weight:800 !important;
 }}
-div[data-testid="stPopoverBody"] label p {{
-    color: #FFF7EE !important;
-    font-size: 12px !important;
+section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] small,
+section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] span {{ color:#F8EDE0 !important; }}
+section[data-testid="stSidebar"] [data-testid="stPopoverBody"] {{
+    background:#3B2010 !important; border:1px solid rgba(235,198,160,.38) !important;
+    border-radius:12px !important; padding:10px 12px !important;
 }}
+section[data-testid="stSidebar"] [data-testid="stPopoverBody"] label p {{ color:#FFF7EE !important; font-size:12px !important; }}
 
 /* ==========================================================================
    STYLING HALAMAN UTAMA (HEADER, TABS, KPI & KARTU GRAFIK)
@@ -723,17 +569,17 @@ def train_demand_model(df: pd.DataFrame):
 
 
 # ==============================================================================
-# SIDEBAR: PEMBARUAN DATA & FILTER ANALISIS BISNIS (RAPI & TERBACA JELAS)
+# SIDEBAR: SUMBER DATA & FILTER
 # ==============================================================================
 st.sidebar.markdown(
-    f'<div class="sidebar-hero-brand"><div class="sidebar-hero-icon">{SVG_LOGO_CUP}</div><div><div class="sidebar-hero-title">HIMAR COFFEE</div><div class="sidebar-hero-sub">Garut - Coffee &amp; Community</div></div></div><div class="bean-divider">{SVG_BEAN}</div>',
+    f'<div class="sidebar-hero-brand"><div class="sidebar-hero-icon">{SVG_LOGO_CUP}</div><div><div class="sidebar-hero-title">HIMAR COFFEE</div><div class="sidebar-hero-sub">Garut · Coffee &amp; Community</div></div></div><div class="bean-divider">{SVG_BEAN}</div>',
     unsafe_allow_html=True,
 )
 
-# KARTU 1: SUMBER DATA PENJUALAN
+# Kartu sumber data
 with st.sidebar.container(border=True):
     st.markdown(
-        f'<div class="sb-card-header"><div class="sb-card-title">{SVG_FOLDER_MINI}<span>SUMBER DATA PENJUALAN</span></div>{SVG_CHEVRON_UP}</div>',
+        f'<div class="sb-card-header"><div class="sb-card-title">{SVG_FOLDER_MINI}<span>SUMBER DATA PENJUALAN</span></div></div>',
         unsafe_allow_html=True,
     )
     data_source_mode = st.radio(
@@ -746,19 +592,36 @@ with st.sidebar.container(border=True):
         label_visibility="collapsed",
     )
 
+    # Kontrol tambahan tetap berada di dalam kartu yang sama.
+    uploaded_file = None
+    remote_url = ""
+    if data_source_mode == "Unggah Laporan POS Baru (.xlsx / .csv)":
+        st.markdown(
+            f'<div class="field-icon-label">{SVG_UPLOAD_CLOUD}<span>Unggah File Penjualan</span></div>',
+            unsafe_allow_html=True,
+        )
+        uploaded_file = st.file_uploader(
+            "Unggah File Penjualan:",
+            type=["xlsx", "csv"],
+            label_visibility="collapsed",
+            key="himar_pos_uploader",
+        )
+    elif data_source_mode == "Koneksi Google Sheets / URL CSV":
+        st.markdown(
+            f'<div class="field-icon-label">{SVG_UPLOAD_CLOUD}<span>URL Google Sheets / CSV</span></div>',
+            unsafe_allow_html=True,
+        )
+        remote_url = st.text_input(
+            "URL CSV:",
+            placeholder="Tempel URL Google Sheets / CSV di sini",
+            label_visibility="collapsed",
+            key="himar_remote_csv_url",
+        )
+
 bundle = {}
 if data_source_mode == "Unggah Laporan POS Baru (.xlsx / .csv)":
-    st.sidebar.markdown(
-        f'<div class="field-icon-label">{SVG_UPLOAD_CLOUD}<span>Unggah File Penjualan:</span></div>',
-        unsafe_allow_html=True,
-    )
-    uploaded_file = st.sidebar.file_uploader(
-        "Unggah File Penjualan:",
-        type=["xlsx", "csv"],
-        label_visibility="collapsed",
-    )
     if uploaded_file is not None:
-        if uploaded_file.name.endswith(".csv"):
+        if uploaded_file.name.lower().endswith(".csv"):
             bundle["Transaksi"] = pd.read_csv(uploaded_file)
         else:
             bundle = load_excel_bundle(uploaded_file)
@@ -766,19 +629,10 @@ if data_source_mode == "Unggah Laporan POS Baru (.xlsx / .csv)":
     else:
         bundle = load_excel_bundle("Dataset_Himar_Coffee_Hybrid_Final.xlsx")
 elif data_source_mode == "Koneksi Google Sheets / URL CSV":
-    st.sidebar.markdown(
-        f'<div class="field-icon-label">{SVG_UPLOAD_CLOUD}<span>URL Google Sheets / CSV:</span></div>',
-        unsafe_allow_html=True,
-    )
-    remote_url = st.sidebar.text_input(
-        "URL CSV:",
-        placeholder="https://docs.google.com/spreadsheets/d/.../export?format=csv",
-        label_visibility="collapsed",
-    )
-    if remote_url:
+    if remote_url.strip():
         try:
-            bundle["Transaksi"] = pd.read_csv(remote_url)
-            st.sidebar.success("Terhubung ke Google Sheets!")
+            bundle["Transaksi"] = pd.read_csv(remote_url.strip())
+            st.sidebar.success("Berhasil terhubung ke sumber data.")
         except Exception as e:
             st.sidebar.error(f"Gagal memuat URL: {e}")
             bundle = load_excel_bundle("Dataset_Himar_Coffee_Hybrid_Final.xlsx")
@@ -791,15 +645,15 @@ df_trx = preprocess_transactions(bundle["Transaksi"])
 
 st.sidebar.markdown(f'<div class="bean-divider">{SVG_BEAN}</div>', unsafe_allow_html=True)
 
-# KARTU 2: FILTER TAMPILAN (COMPACT POPOVER CHECKLIST — BERSIH TANPA TAG BERTUMPUK)
+# Kartu filter tampilan
 with st.sidebar.container(border=True):
     st.markdown(
-        f'<div class="sb-card-header"><div class="sb-card-title">{SVG_FILTER_MINI}<span>FILTER TAMPILAN</span></div>{SVG_CHEVRON_UP}</div>',
+        f'<div class="sb-card-header"><div class="sb-card-title">{SVG_FILTER_MINI}<span>FILTER TAMPILAN</span></div></div>',
         unsafe_allow_html=True,
     )
 
     st.markdown(
-        f'<div class="field-icon-label">{SVG_CAL_MINI}<span>Cakupan Data:</span></div>',
+        f'<div class="field-icon-label">{SVG_CAL_MINI}<span>Cakupan Data</span></div>',
         unsafe_allow_html=True,
     )
     cakupan_data = st.selectbox(
@@ -809,6 +663,7 @@ with st.sidebar.container(border=True):
             "Data Kasir POS Riil (Oktober 2026)",
         ],
         label_visibility="collapsed",
+        key="himar_data_scope",
     )
 
     if cakupan_data == "Data Kasir POS Riil (Oktober 2026)" and (
@@ -818,9 +673,11 @@ with st.sidebar.container(border=True):
     else:
         df_scope = df_trx.copy()
 
-    min_date, max_date = df_scope["Tanggal"].min().date(), df_scope["Tanggal"].max().date()
+    min_date = df_scope["Tanggal"].min().date()
+    max_date = df_scope["Tanggal"].max().date()
+
     st.markdown(
-        f'<div class="field-icon-label">{SVG_CLOCK_MINI}<span>Rentang Tanggal:</span></div>',
+        f'<div class="field-icon-label">{SVG_CLOCK_MINI}<span>Rentang Tanggal</span></div>',
         unsafe_allow_html=True,
     )
     date_range = st.date_input(
@@ -829,28 +686,27 @@ with st.sidebar.container(border=True):
         min_value=min_date,
         max_value=max_date,
         label_visibility="collapsed",
+        key="himar_date_range",
     )
 
-    # Filter Kategori Menu pakai Popover Checklist agar rapi 1 baris
     kategori_options = sorted(df_scope["Nama_Kategori"].dropna().unique().tolist())
     st.markdown(
-        f'<div class="field-icon-label">{SVG_GRID_MINI}<span>Kategori Menu:</span></div>',
+        f'<div class="field-icon-label">{SVG_GRID_MINI}<span>Kategori Menu</span></div>',
         unsafe_allow_html=True,
     )
     selected_kategori = []
-    with st.popover(f"Pilih Kategori ({len(kategori_options)} aktif)", use_container_width=True):
+    with st.popover("Pilih kategori menu", use_container_width=True):
         for kat in kategori_options:
             if st.checkbox(kat, value=True, key=f"chk_kat_{kat}"):
                 selected_kategori.append(kat)
 
-    # Filter Kanal Penjualan pakai Popover Checklist agar rapi 1 baris
     kanal_options = sorted(df_scope["Kanal_Penjualan"].dropna().unique().tolist())
     st.markdown(
-        f'<div class="field-icon-label">{SVG_STORE_MINI}<span>Kanal Penjualan:</span></div>',
+        f'<div class="field-icon-label">{SVG_STORE_MINI}<span>Kanal Penjualan</span></div>',
         unsafe_allow_html=True,
     )
     selected_kanal = []
-    with st.popover(f"Pilih Kanal ({len(kanal_options)} aktif)", use_container_width=True):
+    with st.popover("Pilih kanal penjualan", use_container_width=True):
         for knl in kanal_options:
             if st.checkbox(knl, value=True, key=f"chk_knl_{knl}"):
                 selected_kanal.append(knl)
