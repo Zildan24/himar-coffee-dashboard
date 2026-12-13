@@ -172,12 +172,22 @@ section[data-testid="stSidebar"] div[data-testid="stSidebarUserContent"] {{
 }}
 /* Jangan paksa tinggi atau margin global pada widget Streamlit. */
 section[data-testid="stSidebar"] div[data-testid="stVerticalBlock"] {{
-    gap: .65rem !important;
+    gap: .85rem !important;
 }}
 section[data-testid="stSidebar"] .stElementContainer,
 section[data-testid="stSidebar"] div[data-testid="element-container"] {{
-    margin: 0 !important;
+    margin: 0 0 5px 0 !important;
     min-width: 0 !important;
+}}
+/* Jarak ekstra antar label dan kontrol agar filter tidak terlihat menempel. */
+section[data-testid="stSidebar"] .field-icon-label {{
+    margin: 9px 0 7px !important;
+}}
+section[data-testid="stSidebar"] [data-testid="stSelectbox"],
+section[data-testid="stSidebar"] [data-testid="stDateInput"],
+section[data-testid="stSidebar"] [data-testid="stPopover"] {{
+    margin-top: 3px !important;
+    margin-bottom: 10px !important;
 }}
 section[data-testid="stSidebar"] p,
 section[data-testid="stSidebar"] label {{
@@ -206,7 +216,7 @@ section[data-testid="stSidebar"] div[data-testid="stVerticalBlockBorderWrapper"]
     background:rgba(43,23,12,.76) !important;
     border:1px solid rgba(235,198,160,.32) !important;
     border-radius:15px !important;
-    padding:13px 13px 14px !important;
+    padding:16px 15px 17px !important;
     box-shadow:0 5px 16px rgba(15,7,2,.20) !important;
     backdrop-filter:blur(5px);
 }}
@@ -215,7 +225,7 @@ section[data-testid="stSidebar"] div[data-testid="stVerticalBlockBorderWrapper"]
 .field-icon-label {{
     display:flex; align-items:center; gap:7px; font-size:12px;
     font-weight:700; color:#F5E6D3 !important;
-    margin:5px 0 3px; line-height:1.4;
+    margin:8px 0 6px; line-height:1.45;
 }}
 /* Radio: biarkan tinggi mengikuti teks yang membungkus. */
 section[data-testid="stSidebar"] div[role="radiogroup"] {{
@@ -246,9 +256,22 @@ section[data-testid="stSidebar"] [data-testid="stPopover"] > button {{
 section[data-testid="stSidebar"] div[data-baseweb="select"] span,
 section[data-testid="stSidebar"] div[data-baseweb="input"] input,
 section[data-testid="stSidebar"] div[data-baseweb="base-input"] input,
-section[data-testid="stSidebar"] [data-testid="stPopover"] > button p {{
-    color:#432716 !important; -webkit-text-fill-color:#432716 !important;
-    font-size:12px !important; line-height:1.35 !important;
+section[data-testid="stSidebar"] [data-testid="stPopover"] > button,
+section[data-testid="stSidebar"] [data-testid="stPopover"] > button *,
+section[data-testid="stSidebar"] [data-testid="stPopover"] > button p,
+section[data-testid="stSidebar"] [data-testid="stPopover"] > button span,
+section[data-testid="stSidebar"] [data-testid="stPopover"] > button div {{
+    color:#432716 !important;
+    -webkit-text-fill-color:#432716 !important;
+    opacity:1 !important;
+    font-size:12px !important;
+    line-height:1.4 !important;
+}}
+/* Placeholder dan teks tombol popover memakai warna yang sama dengan selectbox/date input. */
+section[data-testid="stSidebar"] [data-testid="stPopover"] > button [data-testid="stMarkdownContainer"],
+section[data-testid="stSidebar"] [data-testid="stPopover"] > button [data-testid="stMarkdownContainer"] * {{
+    color:#432716 !important;
+    -webkit-text-fill-color:#432716 !important;
 }}
 section[data-testid="stSidebar"] [data-testid="stPopover"] > button {{
     width:100% !important; padding:7px 11px !important;
