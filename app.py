@@ -31,6 +31,7 @@ def get_base64_image(image_path: str) -> str:
 
 bg_dashboard_b64 = get_base64_image("background dashboard himar.png")
 bg_sidebar_b64 = get_base64_image("background sidebar himar.png")
+logo_himar_b64 = get_base64_image("logo himar.png")
 
 if bg_dashboard_b64:
     st_app_bg_css = f"""
@@ -206,6 +207,16 @@ section[data-testid="stSidebar"] .material-icons {{
     border:1px solid rgba(245,214,180,.42); display:flex;
     align-items:center; justify-content:center; flex-shrink:0;
     box-shadow:0 5px 14px rgba(20,10,4,.28);
+}}
+.sidebar-hero-icon .himar-logo-image,
+.brand-logo-sm .himar-logo-image {{
+    width: 21px !important;
+    height: 21px !important;
+    max-width: 21px !important;
+    max-height: 21px !important;
+    object-fit: contain !important;
+    display: block !important;
+    flex: 0 0 21px !important;
 }}
 .sidebar-hero-title {{ font-size:16px; font-weight:800; color:#FFF9F2 !important; letter-spacing:.45px; line-height:1.25; }}
 .sidebar-hero-sub {{ font-size:11px; color:#E3CEB9 !important; margin-top:4px; }}
@@ -512,6 +523,13 @@ section[data-testid="stSidebar"] [data-testid="stPopoverButton"] svg {{
 # ==============================================================================
 SVG_LOGO_CUP = '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#FFF9F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>'
 
+# Logo asli Himar Coffee, dengan ukuran visual sama seperti ikon cangkir lama.
+LOGO_HIMAR = (
+    f'<img src="data:image/png;base64,{logo_himar_b64}" '
+    'alt="Logo Himar Coffee" class="himar-logo-image">'
+    if logo_himar_b64 else SVG_LOGO_CUP
+)
+
 SVG_BEAN = '<svg width="14" height="14" viewBox="0 0 24 24" fill="#D4A77A"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(25 12 12)"/><path d="M9 5c2 4 2 10 0 14" stroke="#361E10" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>'
 
 SVG_FOLDER_MINI = '<svg width="14" height="14" viewBox="0 0 24 24" fill="#E5C4A1"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>'
@@ -626,7 +644,7 @@ def train_demand_model(df: pd.DataFrame):
 # SIDEBAR: SUMBER DATA & FILTER
 # ==============================================================================
 st.sidebar.markdown(
-    f'<div class="sidebar-hero-brand"><div class="sidebar-hero-icon">{SVG_LOGO_CUP}</div><div><div class="sidebar-hero-title">HIMAR COFFEE</div><div class="sidebar-hero-sub">Garut · Coffee &amp; Community</div></div></div><div class="bean-divider">{SVG_BEAN}</div>',
+    f'<div class="sidebar-hero-brand"><div class="sidebar-hero-icon">{LOGO_HIMAR}</div><div><div class="sidebar-hero-title">HIMAR COFFEE</div><div class="sidebar-hero-sub">Garut · Coffee &amp; Community</div></div></div><div class="bean-divider">{SVG_BEAN}</div>',
     unsafe_allow_html=True,
 )
 
@@ -786,7 +804,7 @@ if df_filtered.empty:
 # HEADER BRAND DI ATAS, NAVIGATOR DI BAWAH HEADER
 # ==============================================================================
 st.markdown(
-    f'<div class="brand-inline-bar"><div class="brand-logo-sm">{SVG_LOGO_CUP}</div><span class="brand-title-sm">Himar Coffee Garut</span><span class="brand-divider-dot">•</span><span class="brand-subtitle-inline">Dasbor Analitik & Prediksi Penjualan</span></div>',
+    f'<div class="brand-inline-bar"><div class="brand-logo-sm">{LOGO_HIMAR}</div><span class="brand-title-sm">Himar Coffee Garut</span><span class="brand-divider-dot">•</span><span class="brand-subtitle-inline">Dasbor Analitik & Prediksi Penjualan</span></div>',
     unsafe_allow_html=True,
 )
 
