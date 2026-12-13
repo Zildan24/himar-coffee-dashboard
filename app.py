@@ -210,13 +210,14 @@ section[data-testid="stSidebar"] .material-icons {{
 }}
 .sidebar-hero-icon .himar-logo-image,
 .brand-logo-sm .himar-logo-image {{
-    width: 21px !important;
-    height: 21px !important;
-    max-width: 21px !important;
-    max-height: 21px !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
     object-fit: contain !important;
     display: block !important;
-    flex: 0 0 21px !important;
+    flex: 1 1 auto !important;
+    border-radius: inherit !important;
 }}
 .sidebar-hero-title {{ font-size:16px; font-weight:800; color:#FFF9F2 !important; letter-spacing:.45px; line-height:1.25; }}
 .sidebar-hero-sub {{ font-size:11px; color:#E3CEB9 !important; margin-top:4px; }}
