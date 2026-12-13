@@ -471,35 +471,35 @@ section[data-testid="stSidebar"] [data-testid="stPopoverBody"] label p {{ color:
     color: #FFFFFF !important;
 }}
 
-/* FINAL FIX: teks tombol popover kategori & kanal harus gelap dan terbaca.
-   Streamlit dapat merender tombol popover dengan struktur DOM berbeda antarversi. */
+/* FINAL FIX V4: warna teks tombol popover kategori dan kanal.
+   CSS ini berada di dalam f-string Python, sehingga kurung kurawal digandakan. */
 section[data-testid="stSidebar"] [data-testid="stPopover"] button,
 section[data-testid="stSidebar"] [data-testid="stPopover"] button *,
 section[data-testid="stSidebar"] [data-testid="stPopoverButton"],
 section[data-testid="stSidebar"] [data-testid="stPopoverButton"] *,
 section[data-testid="stSidebar"] button[data-testid="stPopoverButton"],
-section[data-testid="stSidebar"] button[data-testid="stPopoverButton"] * {
+section[data-testid="stSidebar"] button[data-testid="stPopoverButton"] * {{
     color: #432716 !important;
     -webkit-text-fill-color: #432716 !important;
     opacity: 1 !important;
     text-shadow: none !important;
-}
+}}
 section[data-testid="stSidebar"] [data-testid="stPopover"] button p,
 section[data-testid="stSidebar"] [data-testid="stPopover"] button span,
 section[data-testid="stSidebar"] [data-testid="stPopover"] button div,
 section[data-testid="stSidebar"] [data-testid="stPopover"] button [data-testid="stMarkdownContainer"],
-section[data-testid="stSidebar"] [data-testid="stPopover"] button [data-testid="stMarkdownContainer"] * {
+section[data-testid="stSidebar"] [data-testid="stPopover"] button [data-testid="stMarkdownContainer"] * {{
     color: #432716 !important;
     -webkit-text-fill-color: #432716 !important;
     opacity: 1 !important;
     font-weight: 500 !important;
-}
+}}
 section[data-testid="stSidebar"] [data-testid="stPopover"] button svg,
-section[data-testid="stSidebar"] [data-testid="stPopoverButton"] svg {
+section[data-testid="stSidebar"] [data-testid="stPopoverButton"] svg {{
     color: #87552F !important;
     fill: #87552F !important;
     stroke: #87552F !important;
-}
+}}
 
 </style>
 """,
