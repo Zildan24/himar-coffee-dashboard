@@ -100,7 +100,7 @@ st.markdown(
     --border-latte: #E5D5C3;
 }}
 
-/* Header transparan; kontrol sidebar tetap bisa diklik. */
+/* Header tetap transparan. Tombol sidebar diposisikan sejajar dengan baris brand. */
 header[data-testid="stHeader"] {{
     background: transparent !important;
     height: 0 !important;
@@ -117,17 +117,22 @@ header[data-testid="stHeader"] [data-testid="collapsedControl"],
     visibility: visible !important;
 }}
 
-/* Streamlit versi berbeda menempatkan tombol di wrapper atau langsung di header.
-   Targetkan wrapper, tombol internal, dan aria-label bawaan. */
+/* Wrapper tombol: berada di kiri header, sejajar secara vertikal dengan logo.
+   Jarak kanan tombol ke logo dijaga agar tidak menempel. */
 [data-testid="stSidebarCollapsedControl"],
 [data-testid="collapsedControl"],
 button[aria-label="Open sidebar"],
 button[title="Open sidebar"] {{
     position: fixed !important;
-    top: 12px !important;
-    left: 10px !important;
+    top: 46px !important;
+    left: 16px !important;
     z-index: 10050 !important;
+    width: 36px !important;
+    height: 36px !important;
+    overflow: visible !important;
 }}
+
+/* Bentuk tombol yang dapat diklik. */
 [data-testid="stSidebarCollapsedControl"] button,
 [data-testid="collapsedControl"] button,
 button[aria-label="Open sidebar"],
@@ -152,7 +157,8 @@ button[title="Open sidebar"] {{
     font-size: 0 !important;
     cursor: pointer !important;
 }}
-/* Sembunyikan ikon chevron asli. */
+
+/* Sembunyikan ikon chevron bawaan Streamlit. */
 [data-testid="stSidebarCollapsedControl"] svg,
 [data-testid="collapsedControl"] svg,
 button[aria-label="Open sidebar"] svg,
@@ -160,7 +166,8 @@ button[title="Open sidebar"] svg {{
     display: none !important;
     visibility: hidden !important;
 }}
-/* Gambar tiga garis pada tombol yang benar-benar diklik. */
+
+/* Hamburger tiga garis. */
 [data-testid="stSidebarCollapsedControl"] button::before,
 [data-testid="collapsedControl"] button::before,
 button[aria-label="Open sidebar"]::before,
