@@ -115,21 +115,42 @@ header[data-testid="stHeader"] [data-testid="collapsedControl"],
     display: flex !important;
 }}
 
-/* Tombol pembuka sidebar (>>) bertema krem kopi di pojok kiri atas */
+/* Tombol sidebar: dipindah ke kiri agar punya jarak dari logo brand. */
 [data-testid="collapsedControl"],
 [data-testid="stSidebarCollapsedControl"] {{
-    top: 0.45rem !important;
-    left: 0.45rem !important;
+    position: fixed !important;
+    top: 0.75rem !important;
+    left: 0.2rem !important;
+    width: 34px !important;
+    min-width: 34px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
     background-color: #EFE2D2 !important;
     border: 1px solid #E5D5C3 !important;
-    border-radius: 8px !important;
-    padding: 2px 6px !important;
+    border-radius: 9px !important;
     box-shadow: 0 2px 6px rgba(74, 44, 24, 0.12) !important;
+    z-index: 1002 !important;
+    font-size: 0 !important;
 }}
+/* Sembunyikan chevron bawaan dan gambar ulang sebagai ikon hamburger 3 garis. */
 [data-testid="collapsedControl"] svg,
 [data-testid="stSidebarCollapsedControl"] svg {{
-    fill: #4A2C18 !important;
-    color: #4A2C18 !important;
+    display: none !important;
+}}
+[data-testid="collapsedControl"]::after,
+[data-testid="stSidebarCollapsedControl"]::after {{
+    content: "" !important;
+    display: block !important;
+    width: 17px !important;
+    height: 2px !important;
+    border-radius: 2px !important;
+    background: #4A2C18 !important;
+    box-shadow: 0 -6px 0 #4A2C18, 0 6px 0 #4A2C18 !important;
+    pointer-events: none !important;
 }}
 
 /* Sembunyikan menu titik tiga & tombol Deploy/Fork di kanan atas */
