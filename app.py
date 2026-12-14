@@ -524,6 +524,20 @@ section[data-testid="stSidebar"] [data-testid="stPopoverBody"] label p {{ color:
     backdrop-filter: blur(4px);
 }}
 
+.section-title-icon {{
+    width: 1.05em;
+    height: 1.05em;
+    min-width: 1.05em;
+    display: inline-block;
+    vertical-align: -0.16em;
+    color: #A66B37;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}}
+
 .section-card-title {{
     font-size: 13px;
     font-weight: 700;
@@ -874,8 +888,25 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
+def section_icon_svg(icon_name: str) -> str:
+    """Ikon garis bergaya Lucide untuk judul bagian dashboard."""
+    paths = {
+        "trend": '<path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-5 5"/><path d="M15 9h4V5"/>',
+        "trophy": '<path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4v2a4 4 0 0 0 4 4"/><path d="M17 6h3v2a4 4 0 0 1-4 4"/>',
+        "calendar": '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',
+        "sliders": '<path d="M4 21v-7m0-4V3m8 18v-9m0-4V3m8 18v-5m0-4V3"/><path d="M2 14h4m4-6h4m4 8h4"/>',
+        "calendar-days": '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/>',
+    }
+    path = paths.get(icon_name, paths["trend"])
+    return (
+        '<svg class="section-title-icon" viewBox="0 0 24 24" '
+        'xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'
+        f'{path}</svg>'
+    )
+
+
 tab_bisnis, tab_prediksi = st.tabs(
-    ["📊 Ringkasan Bisnis & Tren", "🔮 Simulasi & Prediksi Permintaan"]
+    [":material/analytics: Ringkasan Bisnis & Tren", ":material/auto_awesome: Simulasi & Prediksi Permintaan"]
 )
 
 
@@ -921,7 +952,7 @@ with tab_bisnis:
     # KARTU GRAFIK TREN PENJUALAN HARIAN
     with st.container(border=True):
         st.markdown(
-            '<div class="section-card-title">📈 Tren Penjualan Harian & Momen Event Komunitas</div>',
+            f'<div class="section-card-title">{section_icon_svg("trend")}<span>Tren Penjualan Harian &amp; Momen Event Komunitas</span></div>',
             unsafe_allow_html=True,
         )
         fig_trend = px.line(
@@ -982,7 +1013,7 @@ with tab_bisnis:
     with col_left:
         with st.container(border=True):
             st.markdown(
-                '<div class="section-card-title">🏆 Top 10 Menu Terlaris</div>',
+                f'<div class="section-card-title">{section_icon_svg("trophy")}<span>Top 10 Menu Terlaris</span></div>',
                 unsafe_allow_html=True,
             )
             top_prod = (
@@ -1045,7 +1076,7 @@ with tab_bisnis:
     with col_right:
         with st.container(border=True):
             st.markdown(
-                '<div class="section-card-title">📊 Rata-Rata Penjualan per Hari</div>',
+                f'<div class="section-card-title">{section_icon_svg("trend")}<span>Rata-Rata Penjualan per Hari</span></div>',
                 unsafe_allow_html=True,
             )
             urutan_hari = [
@@ -1117,7 +1148,7 @@ with tab_prediksi:
 
     with st.container(border=True):
         st.markdown(
-            '<div class="section-card-title">🎛️ Simulator Skenario Operasional Harian</div>',
+            f'<div class="section-card-title">{section_icon_svg("sliders")}<span>Simulator Skenario Operasional Harian</span></div>',
             unsafe_allow_html=True,
         )
 
@@ -1205,7 +1236,7 @@ with tab_prediksi:
 
     with st.container(border=True):
         st.markdown(
-            '<div class="section-card-title">📅 Proyeksi Jadwal Permintaan Multi-Hari</div>',
+            f'<div class="section-card-title">{section_icon_svg("calendar-days")}<span>Proyeksi Jadwal Permintaan Multi-Hari</span></div>',
             unsafe_allow_html=True,
         )
 
@@ -1283,7 +1314,8 @@ with tab_prediksi:
             st.markdown("<div style='height: 22px;'></div>", unsafe_allow_html=True)
             csv_export = df_forecast.to_csv(index=False).encode("utf-8")
             st.download_button(
-                label="⬇️ Unduh Jadwal (.csv)",
+                label="Unduh Jadwal (.csv)",
+                icon=":material/download:",
                 data=csv_export,
                 file_name=f"jadwal_proyeksi_himar_{horizon_days}hari.csv",
                 mime="text/csv",
