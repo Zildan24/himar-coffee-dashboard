@@ -115,41 +115,85 @@ header[data-testid="stHeader"] [data-testid="collapsedControl"],
     display: flex !important;
 }}
 
-/* Tombol sidebar: dipindah ke kiri agar punya jarak dari logo brand. */
-[data-testid="collapsedControl"],
-[data-testid="stSidebarCollapsedControl"] {{
+/* Tombol sidebar Streamlit: target wrapper DAN tombol internal agar konsisten lintas versi. */
+[data-testid="stSidebarCollapsedControl"],
+[data-testid="collapsedControl"] {{
     position: fixed !important;
-    top: 0.75rem !important;
-    left: 0.2rem !important;
-    width: 34px !important;
-    min-width: 34px !important;
-    height: 34px !important;
-    min-height: 34px !important;
+    top: 12px !important;
+    left: 10px !important;
+    z-index: 10050 !important;
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    min-height: 36px !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
     padding: 0 !important;
-    background-color: #EFE2D2 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    overflow: visible !important;
+}}
+
+/* Gaya tombol klik yang sebenarnya, bukan hanya wrapper luarnya. */
+[data-testid="stSidebarCollapsedControl"] button,
+[data-testid="collapsedControl"] button,
+button[data-testid="collapsedControl"],
+button[data-testid="stSidebarCollapsedControl"] {{
+    position: relative !important;
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    min-height: 36px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: #EFE2D2 !important;
     border: 1px solid #E5D5C3 !important;
     border-radius: 9px !important;
-    box-shadow: 0 2px 6px rgba(74, 44, 24, 0.12) !important;
-    z-index: 1002 !important;
+    box-shadow: 0 2px 7px rgba(74, 44, 24, .16) !important;
+    color: transparent !important;
     font-size: 0 !important;
+    cursor: pointer !important;
 }}
-/* Sembunyikan chevron bawaan dan gambar ulang sebagai ikon hamburger 3 garis. */
-[data-testid="collapsedControl"] svg,
-[data-testid="stSidebarCollapsedControl"] svg {{
+
+/* Hilangkan ikon chevron/material bawaan pada semua variasi DOM Streamlit. */
+[data-testid="stSidebarCollapsedControl"] button svg,
+[data-testid="collapsedControl"] button svg,
+button[data-testid="collapsedControl"] svg,
+button[data-testid="stSidebarCollapsedControl"] svg,
+[data-testid="stSidebarCollapsedControl"] button span,
+[data-testid="collapsedControl"] button span,
+button[data-testid="collapsedControl"] span,
+button[data-testid="stSidebarCollapsedControl"] span {{
     display: none !important;
+    visibility: hidden !important;
+    width: 0 !important;
+    height: 0 !important;
+    font-size: 0 !important;
+    color: transparent !important;
 }}
-[data-testid="collapsedControl"]::after,
-[data-testid="stSidebarCollapsedControl"]::after {{
+
+/* Gambar ikon hamburger pada tombol yang benar-benar bisa diklik. */
+[data-testid="stSidebarCollapsedControl"] button::before,
+[data-testid="collapsedControl"] button::before,
+button[data-testid="collapsedControl"]::before,
+button[data-testid="stSidebarCollapsedControl"]::before {{
     content: "" !important;
+    position: absolute !important;
     display: block !important;
     width: 17px !important;
     height: 2px !important;
+    left: 50% !important;
+    top: 50% !important;
+    transform: translate(-50%, -50%) !important;
     border-radius: 2px !important;
     background: #4A2C18 !important;
     box-shadow: 0 -6px 0 #4A2C18, 0 6px 0 #4A2C18 !important;
+    visibility: visible !important;
+    opacity: 1 !important;
     pointer-events: none !important;
 }}
 
